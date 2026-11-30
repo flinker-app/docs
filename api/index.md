@@ -15,6 +15,8 @@
 
 ## Type Aliases
 
+- [MicrosoftAuthOptions](types/MicrosoftAuthOptions.md)
+- [ViewerCopilotOptions](types/ViewerCopilotOptions.md)
 - [ViewerOptions](types/ViewerOptions.md)
 - [ViewerSaveHandler](types/ViewerSaveHandler.md)
 - [ViewerUIOptions](types/ViewerUIOptions.md)

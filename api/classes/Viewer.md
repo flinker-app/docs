@@ -560,13 +560,51 @@ Creating the archive leaves the loaded topic list unchanged.
 ### enableCopilot()
 
 ```ts
-enableCopilot(): Promise<void>;
+enableCopilot(options?: {
+  microsoft?: {
+     clientId: string;
+     redirectUri?: string;
+     tenantId?: string;
+  };
+}): Promise<void>;
 ```
 
-Initialize Copilot and reveal its toolbar button. Repeated calls are safe.
-Activation waits until the left bar is shown.
+Initialize Copilot and reveal its toolbar button once the activity bar is shown.
 Copilot can read files opened after activation. Subsequent IFC imports use browser disk staging.
 [clear](#clear) preserves this opt-in.
+
+#### Parameters
+
+##### options?
+
+Select the Microsoft 365 Copilot beta with your Microsoft Entra app settings.
+Omit the options for the default IFC Copilot.
+
+###### microsoft?
+
+\{
+  `clientId`: `string`;
+  `redirectUri?`: `string`;
+  `tenantId?`: `string`;
+\}
+
+###### microsoft.clientId
+
+`string`
+
+Application (client) ID from the Microsoft Entra app registration.
+
+###### microsoft.redirectUri?
+
+`string`
+
+Registered SPA redirect URL. Defaults to the viewer page URL.
+
+###### microsoft.tenantId?
+
+`string`
+
+Tenant ID, domain, or supported tenant alias. Defaults to common.
 
 #### Returns
 

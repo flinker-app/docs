@@ -3580,6 +3580,14 @@
     "href": "interfaces/ViewerSaveRequest.md"
   },
   {
+    "name": "MicrosoftAuthOptions",
+    "href": "types/MicrosoftAuthOptions.md"
+  },
+  {
+    "name": "ViewerCopilotOptions",
+    "href": "types/ViewerCopilotOptions.md"
+  },
+  {
     "name": "ViewerOptions",
     "href": "types/ViewerOptions.md"
   },
