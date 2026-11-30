@@ -1,4 +1,10 @@
- ### v4.0.36 - 2026-11-26
+ ### v4.0.37 - 2026-11-30
+
+- Feat/configurable viewer bars
+- Add Microsoft 365 Copilot beta and update IFC MCP
+
+
+### v4.0.36 - 2026-11-26
 
 - Configure the Activity Bar, View Bar, and Status Bar independently. The split SDK loads UI assets on demand.
 - Unload all files from the Files toolbar.
