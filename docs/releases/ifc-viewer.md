@@ -1,4 +1,9 @@
- ### v4.0.37 - 2026-11-30
+ ### v4.0.38 - 2026-12-03
+
+- Fit the camera to offscreen filter results
+
+
+### v4.0.37 - 2026-11-30
 
 - Feat/configurable viewer bars
 - Add Microsoft 365 Copilot beta and update IFC MCP
