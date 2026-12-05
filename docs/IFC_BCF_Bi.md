@@ -8,7 +8,10 @@ canonical_url: https://docs.flinker.app/docs/IFC_BCF.html
 
 # IFC and BCF issue tracker dashboard
 
-<iframe title="IFC-BCF" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiZGFhYzdiZjAtNGQ0Mi00NjQ3LWFjY2ItZWQ1ZTg2MjNhNjg3IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+<iframe title="IFC-BCF" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiOWM5Mjg4M2QtMDBiZS00MmZhLThmZmEtODBjY2FkODE2YWNhIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+> [!NOTE]
+> The 3D model in the live report takes about 1.5 minutes to load the first time. The charts and tables appear first.
 
 ## Overview
 

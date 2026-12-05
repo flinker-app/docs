@@ -8,7 +8,10 @@ canonical_url: https://docs.flinker.app/docs/IFC_Multi_File_Loading.html
 
 # Multi-file loading and coloring sample
 
-<iframe title="ifc-large" style="width: 100%; aspect-ratio: 16 / 10;" width="100%" src="https://app.powerbi.com/view?r=eyJrIjoiOTgwNmVhYjYtZGFlMS00MGU4LTg4NTItMWU4OWQ3MmU1MDA5IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+<iframe title="ifc-large" style="width: 100%; aspect-ratio: 16 / 10;" width="100%" src="https://app.powerbi.com/view?r=eyJrIjoiNDljZDU0ZmQtZjQzYi00MDljLWFiMjMtN2IyOGM0YWMxZjU2IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+> [!NOTE]
+> The 3D model in the live report takes about 30 seconds to load the first time. The charts and tables appear first.
 
 This report template is built to handle real projects with multiple IFC models (discipline splits, versions, or separate buildings) while keeping analysis fast and visual.
 
