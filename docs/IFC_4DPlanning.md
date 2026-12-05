@@ -8,7 +8,10 @@ canonical_url: https://docs.flinker.app/docs/IFC_4DPlanning.html
 
 # 4D construction dashboard
 
-<iframe title="ifcviewer_4D" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiZmIzMWIwYzAtMzQ3My00MTUxLThhODAtNzlmZDFlNTA4Y2U2IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+<iframe title="ifcviewer_4D" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiYTNkZDMzZmYtOTZjMi00YzMzLWEwNDItNjAxY2RlYzg3NTZlIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+> [!NOTE]
+> The 3D model in the live report takes about 20 seconds to load the first time. The charts and tables appear first.
 
 ## Overview
 The **4D Construction Dashboard** serves as a specialized **Digital Twin**, integrating Building Information Modeling (IFC Data) with Construction Scheduling and Management. By linking the physical model (**ifc**) directly to the project schedule, it provides stakeholders with a "time-machine" view of the project's progress.

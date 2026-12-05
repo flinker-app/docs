@@ -8,7 +8,10 @@ canonical_url: https://docs.flinker.app/docs/IFC_Map.html
 
 # IFC to GIS portfolio map dashboard
 
-<iframe title="ifcviewer_GIS-Map" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiMTkxOWU4ZDktZDQyZi00OWUyLTliZDItMWU0ZjMxMDA4YWIwIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+<iframe title="ifcviewer_GIS-Map" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiZTgxZWMwMmItZDZmMC00NDBmLTlhY2YtNWFiYjkzMTg1ZTEzIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+> [!NOTE]
+> The live report opens in a few seconds. Select a project in the table to load its 3D model, which takes about 15 seconds.
 
 ## Overview
 The **IFC GIS Dashboard** is a specialized solution designed to manage and visualize portfolios of construction projects. Using multiple files in the same query, this dashboard extracts geospatial metadata and project attributes embedded deep within IFC files to create a unified, map-based portfolio view.
