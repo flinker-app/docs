@@ -91,9 +91,6 @@
       href: ifc-docslink.md
 - name: IFC models on Windows
   href: open-ifc-viewer-for-windows.md
-  items:
-    - name: Use Open IFC Viewer with AI apps
-      href: use-open-ifc-viewer-with-ai-apps.md
 - name: Issues in Microsoft Lists
   expanded: false
   items:

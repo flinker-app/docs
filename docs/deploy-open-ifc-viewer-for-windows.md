@@ -103,12 +103,6 @@ The app needs an internet connection to load the viewer and to use online exampl
 
 For the full data flow, see [Architecture and data protection](ifc-viewer-architecture-and-data-protection.md).
 
-## AI apps
-
-Users can connect AI apps, such as Claude Desktop or ChatGPT Desktop, to the viewer. The connection is set up for each user from the **Connect AI app** menu. It does not need administrator rights or a Node.js installation.
-
-The AI app may send prompts and results to its model provider. Review your organization's AI policy before you recommend this workflow. See [Use Open IFC Viewer for Windows with AI apps](use-open-ifc-viewer-with-ai-apps.md).
-
 ## Remove the app
 
 In Intune, assign the app to a group as **Uninstall**. With WinGet, run:
