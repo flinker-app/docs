@@ -69,10 +69,10 @@ Open the **Connect AI app** menu to see the status of each AI app.
 
 The assistant cannot browse your files. It only works with the files that you name in the chat. To copy a full path in File Explorer, right-click the file and select **Copy as path**.
 
-Use prompts like these:
+Use a prompt like this one. Replace the path with the path of your own IFC file.
 
 ```text
-Open "C:\Projects\Clinic\Clinic_Architecture.ifc" in the IFC viewer.
+Open "C:\Users\Christian\Downloads\Clinic_Architectural.ifc" in the IFC viewer.
 Count the walls, doors, windows, and spaces in this model.
 Find elements with missing names or classifications.
 Show me a top-down plan view of the first floor.
@@ -81,7 +81,7 @@ Create a CSV room-area report from this model.
 
 You can send these requests one at a time or together in one message. The assistant shows each step where it uses IFC MCP, and then summarizes the result.
 
-The viewer shows the model and the requested view. In this example, Claude Desktop is on the left and Open IFC Viewer is on the right. The viewer title bar shows **Claude Desktop connected**, and the viewer shows the first floor plan that the assistant set up.
+The viewer shows the model and the requested view. The following screenshot shows the result of this prompt, with Claude Desktop on the left and Open IFC Viewer on the right. The viewer title bar shows **Claude Desktop connected**, and the viewer shows the first floor plan that the assistant set up.
 
 ![Screenshot of a Claude Desktop chat beside Open IFC Viewer. The chat uses IFC MCP to count elements and create a room-area report, and the viewer shows the first floor plan with Claude Desktop connected in the title bar](/_media/open-ifc-viewer-claude-desktop-side-by-side.png)
 
