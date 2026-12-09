@@ -81,11 +81,9 @@ Create a CSV room-area report from this model.
 
 You can send these requests one at a time or together in one message. The assistant shows each step where it uses IFC MCP, and then summarizes the result.
 
-![Screenshot of a Claude Desktop chat that uses IFC MCP three times and then reports the element counts and a room-area report for the model](/_media/open-ifc-viewer-claude-desktop-chat.png)
+The viewer shows the model and the requested view. In this example, Claude Desktop is on the left and Open IFC Viewer is on the right. The viewer title bar shows **Claude Desktop connected**, and the viewer shows the first floor plan that the assistant set up.
 
-The viewer shows the model and the requested view. In this example, the title bar shows **Claude Desktop connected** and the viewer shows the first floor plan that the assistant set up.
-
-![Screenshot of Open IFC Viewer showing a top-down first floor plan that Claude Desktop applied, with Claude Desktop connected in the title bar](/_media/open-ifc-viewer-claude-desktop-plan-view.png)
+![Screenshot of a Claude Desktop chat beside Open IFC Viewer. The chat uses IFC MCP to count elements and create a room-area report, and the viewer shows the first floor plan with Claude Desktop connected in the title bar](/_media/open-ifc-viewer-claude-desktop-side-by-side.png)
 
 ## What to expect
 
