@@ -21,6 +21,7 @@ Check these requirements before you assign the app:
 - Devices run Windows 10 or Windows 11 on a 64-bit (x64) processor.
 - Devices can reach the Microsoft Store to download the app and its updates.
 - Devices can reach `https://cdn.flinker.app`. The app loads its viewer from this address when it starts.
+- Devices can reach `https://api.flinker.app`. The app checks its license at this address when it starts and loads map tiles from it.
 - Devices can reach `https://viewer.flinker.app` if users sign in to a Flinker account. Sign-in is optional.
 - A pilot group has tested the app with representative IFC files.
 
