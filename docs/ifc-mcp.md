@@ -62,6 +62,7 @@ Use IFC MCP for assistant workflows that need local files, local execution, and 
 | You want to ask an AI assistant questions about local IFC files from Claude, Codex, or VS Code. | Use IFC MCP. |
 | You use Windows and want models to open in the desktop app without installing Node.js. | [Use Open IFC Viewer for Windows with AI apps](use-open-ifc-viewer-with-ai-apps.md). |
 | You want a browser-based assistant where IFC files stay in the browser session. | Use [Copilot for IFC](copilot-for-ifc.md). |
+| You want to use your organization's Microsoft 365 Copilot for IFC files in SharePoint or OneDrive. | [Use Microsoft 365 Copilot in IFC Viewer](microsoft-365-copilot-in-ifc-viewer.md). |
 | You want to embed IFC viewing in your own web app. | Use the [IFC Viewer SDK](ifc-viewer-sdk.md). |
 | You want SharePoint, Teams, Power BI, or Excel user workflows. | Use the Microsoft 365 product guides in this documentation. |
 

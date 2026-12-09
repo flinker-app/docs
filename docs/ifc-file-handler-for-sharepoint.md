@@ -47,3 +47,11 @@ After granting consent, confirm that the permissions are active:
 > Changes to the file handler take 24-48 hours to appear. See [Refresh file handler cache](https://learn.microsoft.com/en-us/onedrive/developer/file-handlers/reset-cache) for information about how to force the cache to be cleared for development purposes.
 
 Users can now open IFC files from SharePoint/OneDrive by clicking on them without extra prompts.
+
+## Turn on Microsoft 365 Copilot (optional)
+
+Files that users open with the file handler can use your organization's Microsoft 365 Copilot in the viewer's **Copilot** panel. This option is in beta. It needs a Microsoft 365 Copilot license for each user and a separate admin consent for additional Microsoft Graph permissions.
+
+Users can open and view files without this consent. Only the chat waits for approval.
+
+For the permission list and the consent steps, see [Set up Microsoft 365 Copilot for IFC Viewer](set-up-microsoft-365-copilot-for-ifc-viewer.md).

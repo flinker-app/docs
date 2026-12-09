@@ -32,6 +32,8 @@
       href: ifc-viewer-installation-for-power-bi.md
     - name: Deploy Open IFC Viewer for Windows
       href: deploy-open-ifc-viewer-for-windows.md
+    - name: Set up Microsoft 365 Copilot for IFC
+      href: set-up-microsoft-365-copilot-for-ifc-viewer.md
 - name: App upgrades
   expanded: false
   items:
@@ -136,6 +138,19 @@
       href: IFC_VersionCompare.md
     - name: 5D cost control dashboard
       href: IFC_5DCostControl.md
+- name: Power BI semantic models
+  href: IFC_SharedSemanticModel.md
+  items:
+    - name: Load complete IFC data in Power BI
+      href: ifc-viewer-data-extension-for-power-bi.md
+    - name: Optimize IFC data in Power BI
+      href: ifc-viewer-optimization-and-load-times-for-power-bi.md
+    - name: Connect IFC data from Excel to Power BI
+      href: ifc-excel-power-bi.md
+    - name: IFC to IFCZIP optimizer
+      href: IFC_to_IFCZIP_Optimizer.md
+    - name: Automated 5D pipeline
+      href: IFC_5DPipeLine.md
 - name: Excel analysis
   href: ifc-viewer-for-microsoft-excel.md
   items:
@@ -152,6 +167,23 @@
       items:
         - name: IFC Excel cost tracker
           href: ifc-excel-cost-tracker.md
+- name: AI assistants
+  href: ai-assistants-for-ifc.md
+  items:
+    - name: Copilot for IFC
+      href: copilot-for-ifc.md
+      items:
+        - name: Copilot for IFC Pro
+          href: copilot-for-ifc-pro.md
+    - name: Microsoft 365 Copilot for IFC
+      href: microsoft-365-copilot-in-ifc-viewer.md
+    - name: IFC MCP
+      href: ifc-mcp.md
+      items:
+        - name: IFC MCP setup
+          href: ifc-mcp-setup.md
+        - name: IFC MCP with Open IFC Viewer
+          href: use-open-ifc-viewer-with-ai-apps.md
 
 - name: Access governance
 - name: ISO 19650
@@ -186,33 +218,6 @@
       href: tutorial-to-invite-users-or-add-members-to-sharepoint-site.md
     - name: Grant guest users access to SharePoint solutions
       href: enable-guest-user-access-to-sharepoint-app.md
-
-- name: Workflows
-- name: Copilot for IFC
-  href: copilot-for-ifc.md
-  items:
-    - name: Copilot for IFC Pro
-      href: copilot-for-ifc-pro.md
-- name: IFC MCP
-  href: ifc-mcp.md
-  items:
-    - name: Set up IFC MCP
-      href: ifc-mcp-setup.md
-    - name: Use Open IFC Viewer for Windows with AI apps
-      href: use-open-ifc-viewer-with-ai-apps.md
-- name: Power BI semantic models
-  href: IFC_SharedSemanticModel.md
-  items:
-    - name: Load complete IFC data in Power BI
-      href: ifc-viewer-data-extension-for-power-bi.md
-    - name: Optimize IFC data in Power BI
-      href: ifc-viewer-optimization-and-load-times-for-power-bi.md
-    - name: Connect IFC data from Excel to Power BI
-      href: ifc-excel-power-bi.md  
-    - name: IFC to IFCZIP optimizer
-      href: IFC_to_IFCZIP_Optimizer.md
-    - name: Automated 5D pipeline
-      href: IFC_5DPipeLine.md
 
 - name: Developer
 - name: Developer resources

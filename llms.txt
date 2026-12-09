@@ -60,6 +60,9 @@
 - SDK examples: https://docs.flinker.app/docs/ifc-viewer-sdk-examples.html
 - Copilot for IFC: https://docs.flinker.app/docs/copilot-for-ifc.html
 - Copilot for IFC Pro: https://docs.flinker.app/docs/copilot-for-ifc-pro.html
+- Use Microsoft 365 Copilot in IFC Viewer: https://docs.flinker.app/docs/microsoft-365-copilot-in-ifc-viewer.html
+- Set up Microsoft 365 Copilot for IFC Viewer: https://docs.flinker.app/docs/set-up-microsoft-365-copilot-for-ifc-viewer.html
+- AI assistants for IFC models: https://docs.flinker.app/docs/ai-assistants-for-ifc.html
 - Copilot for IFC API: https://docs.flinker.app/docs/copilot-for-ifc-api.html
 
 ## FAQs

@@ -7,7 +7,7 @@ canonical_url: https://docs.flinker.app/docs/copilot-for-ifc-pro.html
 
 # Copilot for IFC Pro
 
-Copilot for IFC Pro unlocks **GPT-5 Pro models** for better reasoning on complex, multi-step tasks, and improved results on large models and advanced IFC workflows.
+Copilot for IFC Pro unlocks the Pro models in the model list of the **Copilot** panel. Pro models reason better on complex, multi-step tasks and give better results on large models and advanced IFC workflows.
 
 ## Sign in
 

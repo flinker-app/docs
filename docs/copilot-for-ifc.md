@@ -1,90 +1,133 @@
 ---
 title: Copilot for IFC
-description: Copilot for IFC helps you explore, analyze, and even edit IFC models using plain-language prompts, directly in your browser.
-keywords: Copilot for IFC, IFC, BIM, AI, IfcOpenShell, Python, charts, CSV, edit IFC
+description: Copilot for IFC is the AI assistant in IFC Viewer. Open a model, ask in plain language, and get counts, tables, reports, views, and new IFC or BCF files, while your IFC files stay in your browser.
+keywords: Copilot for IFC, IFC Viewer, IFC, BIM, AI assistant, quantity takeoff, BCF, model check, IfcOpenShell, Python, CSV
 canonical_url: https://docs.flinker.app/docs/copilot-for-ifc.html
 ---
 
 # Copilot for IFC
 
-Copilot for IFC is your AI assistant for BIM models. Ask questions in everyday language and get **tables, charts, and downloadable results**, without learning complex BIM tooling.
+Copilot for IFC is the AI assistant in IFC Viewer. Open a model, select **Copilot**, and ask your question in plain language. Copilot answers with counts, tables, reports, and views of the model, and it can create new IFC and BCF files.
+
+You don't need to know IFC classes or write code.
 
 > [!div class="nextstepaction"]
-> [Open Copilot for IFC](https://copilot.flinker.app/)
+> [Open IFC Viewer](https://viewer.flinker.app/)
 
 > [!NOTE]
-> **Privacy first:** your IFC files stay in your browser. Only the text you type is sent for AI processing.
+> Your IFC files stay in your browser. Copilot sends only your chat and the analysis results to the AI service. See [Privacy](#privacy).
 
-## Who it is for
+## Where you find Copilot
 
-Copilot for IFC is designed for anyone who needs answers from IFC models, especially **architects**, **engineers**, **project managers**, and **BIM/VDC teams**.
+The **Copilot** panel is part of these apps:
 
-## What you can do with it
+- The [online IFC Viewer](https://viewer.flinker.app/) in your browser.
+- [IFC Viewer for Microsoft Excel](ifc-viewer-for-microsoft-excel.md).
+- [Open IFC Viewer for Windows](open-ifc-viewer-for-windows.md).
 
-Use Copilot for IFC to:
+For IFC files that you open from SharePoint or OneDrive, the panel uses your organization's Microsoft 365 Copilot. See [Use Microsoft 365 Copilot in IFC Viewer](microsoft-365-copilot-in-ifc-viewer.md).
 
-- **Find and list elements** (e.g., all doors, windows, spaces, slabs) and filter by property values.
-- **Extract schedules** (room lists, door schedules, quantity takeoffs) as downloadable files (for example CSV).
-- **Validate and QA models** (missing properties, out-of-range dimensions, incomplete quantity sets).
-- **Create visual insights** (interactive charts and plots for quick checks and reporting).
-- **Highlight results in the viewer** (for example, colorize all windows or non-compliant elements).
-- **Generate new IFC files** (for example, extract a subset like spaces only, or write updated quantities/properties back to a copy).
+## Start a chat
 
-## Why it is powerful
+1. Open the [online IFC Viewer](https://viewer.flinker.app/).
+2. Open one or more IFC files.
+3. Select **Copilot**. The panel opens next to the model.
+4. Select one of the suggested prompts, or type your own question.
+5. Send the message.
+6. Read the answer, and ask follow-up questions in the same chat.
 
-Most BIM tools require specialist knowledge and many manual steps. Copilot for IFC removes that friction:
+If you have no model at hand, open the **Copilot** panel without a file. The suggested prompts can open a sample building or create a new model for you.
 
-- **You describe the goal, it creates the workflow**: the assistant turns your request into a repeatable analysis.
-- **Results are reusable**: outputs can be downloaded and shared (including the generated Python workflow when available).
-- **It works where your team already works**: a browser is enough; no heavy desktop installation.
-- **It respects data boundaries**: the model stays local; you remain in control of your files.
+## What you can ask
 
-## Getting started (web)
+| Task | Example prompt |
+|---|---|
+| Count and list elements | "How many walls, doors, and windows are in this model?" |
+| Create a quantity takeoff | "Prepare a quantity takeoff by storey and IFC class, and export it as CSV." |
+| Check model quality | "Check names, types, and classifications, and show the confirmed issues as BCF topics." |
+| Find elements by property | "Which doors have no fire rating? Highlight them in the viewer." |
+| Set up views | "Create BCF views for each storey, and color the structural elements." |
+| Create charts | "Plot the distribution of space areas for each storey." |
+| Create or edit IFC files | "Extract the spaces into a new IFC file, and load it in the viewer." |
+| Ask about an image | "Here is a screenshot of a detail. Which elements in the model match it?" |
 
-1. Open `https://copilot.flinker.app/`
-2. Upload one or more IFC files using the attachment button.
-3. Type what you want to achieve (for example "Give me a room schedule as CSV").
-4. Review the result (tables, charts, downloads, viewer highlights) and refine your prompt if needed.
+Start with a simple question, and then refine it. Copilot keeps the context of the chat, so you can ask follow-up questions like "Now only for the first floor".
 
-## Prompt examples
+## Work with the results
 
-Try these prompts to see what's possible:
+Copilot shows its work and its results in the chat:
 
-- "Get all the windows and colorize them in the viewer."
-- "Give me all the properties of the rooms as a CSV file."
-- "Run an overall analysis of the model. Create professional, interactive charts."
-- "Collect all IfcDoor widths (from Qto_DoorBaseQuantities or Pset_DoorCommon). Plot a histogram and show how many doors are out of range."
-- "Extract the rooms and save them as a new IFC file, then load the new file in the viewer."
-- "Edit the model and apply realistic colors based on element class, properties and dimensions. Don't modify geometry."
-- "Collect every IfcSpace, group by storey, and plot a distribution of areas per storey."
-- "If Qto_SpaceBaseQuantities are missing, compute areas/volumes from geometry and write them into Qto sets."
-- "Create a 2D projection of the first window you find and add the key dimensions."
+- The answer appears as text and tables. To reuse it, select **Copy response**.
+- The **Worked for** row above the answer lists the steps that Copilot ran. Expand a step to see the code and its output.
+- Reports and new files appear as a file list with a **Download** action. This includes CSV reports, charts, IFC files, and BCF files.
+- Views are applied in the viewer. Copilot creates a BCF viewpoint, applies it, and checks the result in a snapshot of the model.
 
-## What's supported
+Copilot doesn't change your original IFC file. Edits are written to a new file that you can download or load in the viewer.
 
-Copilot for IFC is optimized for IFC exploration, analysis, and controlled edits.
+## Add images to a message
 
-**Supported**
+Paste an image into the chat input to send it with your question, for example a screenshot, a sketch, or a detail from a drawing.
 
-- Common IFC versions (for example IFC2x3 and IFC4)
-- Property + quantity extraction (Psets and Qto sets)
-- Charts, plots, and quick model analytics
-- Exporting results (for example CSV, images, and generated IFC files)
-- Editing *copies* of IFC files (for example adding quantities or updating properties)
+You can use PNG, JPEG, WebP, and GIF images. A message can contain up to eight images with a total size of 5 MB.
+
+## Choose a model
+
+Use the model list below the chat input to choose the AI model for your next message.
+
+The standard model is free and is a good choice for quick answers to everyday questions. Pro models are made for complex work and multi-step tasks. To use them, sign in and upgrade. See [Copilot for IFC Pro](copilot-for-ifc-pro.md).
+
+## Stop or clear a chat
+
+- To cancel a running request, select **Stop**. Copilot keeps the progress, so you can send a new message to continue.
+- To start a new conversation, select **Clear chat**.
+
+The chat is kept only while the page is open. It is cleared when you reload the page.
+
+## Privacy
+
+Your IFC files stay in your browser. Copilot reads the model with IFC tools that run locally, and the files are not uploaded.
+
+Copilot uses Microsoft Azure AI to process your chat and the analysis results for the duration of the request. The results can contain model information, such as element names, quantities, and property values. Your data is not used to train AI models.
+
+Organizations that need this data to stay in their own environment can run Copilot for IFC on their own Azure AI resources, or use [Microsoft 365 Copilot in IFC Viewer](microsoft-365-copilot-in-ifc-viewer.md). For details about the data flow, see [Copilot for IFC and data flow](ifc-viewer-excel-security-faq.md#copilot-for-ifc-and-data-flow).
+
+## What is supported
+
+- Common IFC versions, for example IFC2x3 and IFC4.
+- Properties and quantities from property sets and quantity sets.
+- Reports as CSV files, charts as images, and new IFC and BCF files.
+- Views with selected, hidden, isolated, or colored elements.
+- Edits to a copy of the model, for example new properties or quantities.
+
+Copilot is made for exploring, checking, and reporting on models. It does not replace an authoring tool for detailed geometry work.
+
+## Other ways to use AI with IFC models
+
+Copilot for IFC is one of three options. You can also work with these assistants:
+
+- Your organization's Microsoft 365 Copilot, for IFC files that you open from SharePoint or OneDrive. See [Use Microsoft 365 Copilot in IFC Viewer](microsoft-365-copilot-in-ifc-viewer.md).
+- Your own AI app, such as Claude Desktop, ChatGPT Desktop, or VS Code. See [IFC MCP](ifc-mcp.md).
+
+To compare the options, see [AI assistants for IFC models](ai-assistants-for-ifc.md).
 
 ## FAQ
 
-**Do you upload my IFC model to the cloud?**  
-No. Copilot for IFC processes IFC files locally in your browser. Only the text you type is sent for AI processing.
+### Do you upload my IFC model to the cloud
 
-**Can I use this without BIM or programming knowledge?**  
-Yes. Start with simple questions ("list all rooms") and iterate. You can stay entirely in natural language.
+No. The IFC files stay in your browser. Only your chat and the analysis results are sent to the AI service.
 
-**Which IFC versions are supported?**  
-Copilot for IFC supports common IFC versions (for example IFC2x3 and IFC4). Results depend on the quality and structure of the source IFC.
+### Can I use Copilot without BIM or programming knowledge
 
-**Can Copilot edit an IFC file?**  
-It can generate updated IFC files (for example writing missing quantities or updating properties in a copy). Always review exported models before using them in production workflows.
+Yes. Start with a simple question, such as "List all rooms", and refine it step by step. You can stay in plain language the whole time.
 
-**Is this a replacement for authoring tools?**  
-No. Copilot for IFC is optimized for exploration, analysis, reporting, and controlled edits, not full geometry authoring.
+### Do I need an account
+
+No. You can use the standard model without signing in. You sign in only to use Pro models.
+
+### Can Copilot edit an IFC file
+
+Yes. Copilot writes the changes to a new IFC file, for example with added quantities or updated properties. Review the new file before you use it in a project.
+
+### Why is an answer wrong or incomplete
+
+The answer depends on the data in the IFC file. If properties or quantities are missing in the export, Copilot can't report them. Ask Copilot to show how it got a result, or expand the steps to check the code and its output.
