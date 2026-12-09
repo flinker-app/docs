@@ -1,109 +1,101 @@
 ---
-title: Load complete IFC data with the Power BI data extension
-description: Install the extended IFC data connector for Power BI to load attributes, property sets, quantities, materials, and classifications from IFC models.
-keywords: IFC, Power BI, data extension, MEZ, property sets, quantity sets, BIM data
+title: Load complete IFC data with the IFC connector
+description: Install the IFC connector for Power BI Desktop to load whole folders of IFC models and complete IFC data, including property sets, quantities, materials, and classifications.
+keywords: IFC, Power BI, IFC connector, data extension, custom connector, MEZ, property sets, quantity sets, folder loading, BIM data
 canonical_url: https://docs.flinker.app/docs/ifc-viewer-data-extension-for-power-bi.html
 ---
 
-# Load complete IFC data with the Power BI data extension
+# Load complete IFC data with the IFC connector
 
-The standard IFC Viewer sample query is optimized to load geometry and core element fields for the visual. Install the IFC connector (`.mez`) when you also need IFC metadata for reporting, QA checks, quantity takeoff, materials, classifications, cost data, or schedule joins.
+The IFC Viewer sample report loads the geometry and core element fields that the 3D visual needs. Install the IFC connector when you also need IFC data for reporting, such as property sets, quantities, materials, and classifications, or when you want to load every IFC file in a folder.
+
+The IFC connector is a Power BI custom connector, also called a data extension. It's a `.mez` file that you install in Power BI Desktop.
 
 <video controls style="width: 100%; max-width: 720px; border-radius: 6px; margin: 12px 0;">
   <source src="/_media/Pbi_FolderPath_loading.mp4" type="video/mp4">
 </video>
 
-## Advantages
-
-### Reporting advantages
-
-- Load many IFC models from one folder instead of adding each file path manually.
-- Include nested project folders by setting `Subfolders` to `TRUE`.
-- Build reports from IFC properties, quantities, materials, classifications, and building metadata.
-- Use the same loaded data for filters, slicers, color rules, QA checks, quantity takeoff, cost reports, and schedule joins.
-- Keep reports lighter when needed by setting `Fullproperties` to `FALSE`.
-
-### Advantages of the .mez connector
-
-- Give report authors a Power BI connector in **Get Data** instead of asking them to maintain long Power Query code.
-- Help teams use the same IFC loading logic across reports and workstations.
-- Deploy and update one `.mez` connector package for Power BI Desktop users.
-- Keep license access in the connector sign-in flow instead of adding connector-specific setup steps to every report.
-
-## What you get with the connector
-
-The connector adds two capabilities to the AppSource sample report: folder loading and complete IFC data for reporting in Power BI.
+## What the connector adds
 
 ### Folder and subfolder loading
 
-- Use a folder path in `Filepath` to load all `.ifc` files from a SharePoint or local folder.
-- Set `Subfolders` to `TRUE` to include `.ifc` files from nested folders.
-- Use `Filepath2` and `Filepath3` for additional direct IFC file paths.
+- Paste a SharePoint or local folder path into `Filepath` to load every `.ifc` file in that folder.
+- Set `Subfolders` to `TRUE` to also load `.ifc` files from nested folders.
+- Use `Filepath2` and `Filepath3` for additional single IFC files.
 
-### Complete IFC data for reporting
+Without the connector, `Filepath`, `Filepath2`, and `Filepath3` accept direct IFC file paths only.
 
-Set `Fullproperties` to `TRUE` to load detailed IFC data into the `IFC` table. The connector adds these reporting fields when the data exists in the IFC model:
+### Complete IFC data
+
+Set `Fullproperties` to `TRUE` to load these fields into the `IFC` table when the IFC model contains them:
 
 - Element data includes `Name`, `Description`, `ObjectType`, `PredefinedType`, `Tag`, `LongName`, `Type Name`, `Entity`, `Building Storey`, and `Building Name`.
-- Element dimensions and placement data includes `ObjectPlacement`, `Representation`, `CompositionType`, `InteriorOrExteriorSpace`, `OverallWidth`, and `OverallHeight`.
+- Dimension and placement data includes `ObjectPlacement`, `Representation`, `CompositionType`, `InteriorOrExteriorSpace`, `OverallWidth`, and `OverallHeight`.
 - Property set data includes `Property Set Name`, `Property Name`, and `Property Value`.
 - Quantity data includes `Quantity Set Name`, `Quantity Name`, and `Quantity Value`.
 - Material data includes `Material Layer Set Name`, `Material Name`, `Material Layer`, and `Material Thickness`.
 - Classification data includes `Classification Name` and `Classification Identification`.
 
-Use this data for Power BI tables, slicers, filters, color rules, QA checks, quantity takeoff, cost reports, and schedule joins. Keep `Fullproperties` set to `FALSE` when you only need the standard viewer data or when the connector is not installed.
+Use this data for tables, slicers, filters, color rules, QA checks, quantity takeoff, cost reports, and schedule joins.
 
-## How to use
+### Shared loading logic for your team
 
-### Install the connector (.mez)
+- Report authors select **IFC** in **Get data** instead of maintaining long Power Query code.
+- Every report and workstation uses the same IFC loading logic.
+- You deploy and update one `.mez` file for all Power BI Desktop users.
+- License access is part of the connector sign-in, so reports don't need extra setup steps.
 
-1. Download the latest IFC connector package (`.mez`).
-2. Copy the file to `%USERPROFILE%\Documents\Power BI Desktop\Custom Connectors`. Create the `Custom Connectors` folder if it does not exist yet.
-3. Start Power BI Desktop and open **File** > **Options and settings** > **Options**.
-4. Under **Security**, scroll to **Data extensions** and choose **(Not recommended) Allow any extension to load**.
-5. Confirm the warning, close the dialog, and restart Power BI Desktop so the connector is loaded.
+## Prerequisites
+
+- Power BI Desktop.
+- The latest IFC connector file (`.mez`).
+- An IFC Viewer license key for the connector sign-in. Folder loading also requires Pro features.
+- The IFC Viewer sample report from [Microsoft AppSource](https://marketplace.microsoft.com/en-us/product/power-bi-visuals/flinkergmbh1644589155747.ifc-viewer?src=docs&mktcmpid=ifc_power_pi), which includes the `Filepath`, `Subfolders`, and `Fullproperties` parameters.
+
+## Install the connector
+
+1. Copy the `.mez` file to `%USERPROFILE%\Documents\Power BI Desktop\Custom Connectors`. Create the `Custom Connectors` folder if it doesn't exist.
+2. In Power BI Desktop, select **File** > **Options and settings** > **Options**.
+3. Under **Security**, go to **Data extensions**, and select **(Not recommended) Allow any extension to load without validation or warning**.
+4. Confirm the warning, close the **Options** dialog, and restart Power BI Desktop.
 
 > [!NOTE]
-> Microsoft documents the custom connector process in the [Power BI data connector extensibility guide](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-connector-extensibility#custom-connectors). Follow those prerequisites if your organization enforces additional security policies.
+> If your organization has extra security policies for custom connectors, follow the prerequisites in [Connector extensibility in Power BI](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-connector-extensibility#custom-connectors).
 
-### Connect and sign in
+## Connect and sign in
 
-1. Restart Power BI Desktop to ensure the connector is loaded.
-2. Go to **Home** > **Get Data** > **More** in Power BI Desktop.
-3. Search for "IFC" in the Get Data dialog.
-4. Select **IFC** from the results, then select **Connect**.
-5. In the **IFC file connector** dialog, go to **Feed Key**, paste your license key into **Account key**, and select **Connect**.
+1. In Power BI Desktop, select **Home** > **Get data** > **More**.
+2. Search for `IFC`, select **IFC**, and then select **Connect**.
+3. In the **IFC file connector** dialog, select **Feed Key**, paste your license key into **Account key**, and then select **Connect**.
 
-   ![Screenshot of IFC connector license key sign-in dialog](/_media/insert-power-bi-ifc-connector-key.png)
+   ![Screenshot of the IFC file connector sign-in dialog with the Account key box.](/_media/insert-power-bi-ifc-connector-key.png)
 
-6. When prompted, enter the IFC file URL, SharePoint folder path, or local folder path you want to load. The connector supports single `.ifc` files and folders that contain `.ifc` files.
-7. If accessing SharePoint content, sign in with your Microsoft 365 organizational account when prompted.
-8. Choose **Transform Data** to modify the query or **Load** to import directly.
+4. Enter the IFC file URL, SharePoint folder path, or local folder path that you want to load.
+5. If the files are in SharePoint, sign in with your Microsoft 365 work account.
+6. Select **Load** to import the data, or select **Transform Data** to edit the query first.
 
-After loading, you can reference the connector columns directly in visuals, build relationships to master data tables, or create calculated tables for specialized reporting.
+After loading, use the connector columns in visuals, create relationships to master data tables, or create calculated tables.
 
 > [!TIP]
-> The connector returns one row for each extracted item. The same `GlobalId` can appear on multiple rows when an element has several properties, quantities, materials, or classifications. Use grouping or summarizing in Power Query or DAX when you need one row per element for charts or slicers.
+> The connector returns one row for each extracted item. The same `GlobalId` can appear on several rows when an element has several properties, quantities, materials, or classifications. To get one row per element for charts or slicers, group or summarize the data in Power Query or DAX.
 
-### Load folders and subfolders
+## Load folders in the sample report
 
-In the current AppSource sample report, direct IFC file paths work in `Filepath`, `Filepath2`, and `Filepath3` without the connector. Folder loading and subfolder loading require the IFC connector (`.mez`) and Pro features. The `Subfolders` parameter works after the connector is installed.
-
-1. In Power BI Desktop, open **Home** > **Edit parameters**.
+1. In Power BI Desktop, select **Home** > **Transform data** > **Edit parameters**.
 2. Paste a folder path into `Filepath`.
-3. Leave `Subfolders` set to `FALSE` to load only IFC files directly in that folder.
-4. Set `Subfolders` to `TRUE` to also load IFC files from nested folders.
-5. Select **OK**, then apply the changes.
+3. Set `Subfolders` to `TRUE` to include nested folders, or keep it `FALSE` to load only the files in that folder.
+4. Select **OK**, and then select **Apply changes**.
 
-Use `Filepath2` and `Filepath3` for additional direct IFC file paths. For folder loading, use `Filepath`.
+## Load complete IFC data in the sample report
 
-### Enable complete IFC data
+1. In Power BI Desktop, select **Home** > **Transform data** > **Edit parameters**.
+2. Set `Fullproperties` to `TRUE`.
+3. Select **OK**, and then select **Apply changes**.
 
-The AppSource sample report includes the `Fullproperties` parameter. Use this parameter to control whether the report loads the standard viewer data or the complete IFC metadata.
+Keep `Fullproperties` set to `FALSE` if the report only needs the 3D viewer data or if the connector isn't installed. Less data means faster refreshes and lighter reports.
 
-1. Install the IFC connector (`.mez`).
-2. Open **Home** > **Edit parameters**.
-3. Set `Fullproperties` to `TRUE`.
-4. Select **OK**, then apply the changes.
+## Related content
 
-Keep `Fullproperties` set to `FALSE` when you only need the standard viewer data or when the connector is not installed.
+- [Use the 3D IFC Viewer with Power BI](ifc-viewer-usage-for-power-bi.md)
+- [Set up a shared IFC semantic model in Power BI](xref:IFC_SharedSemanticModel)
+- [IFC refresh and load times in Power BI](ifc-viewer-optimization-and-load-times-for-power-bi.md)

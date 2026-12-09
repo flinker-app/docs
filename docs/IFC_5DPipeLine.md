@@ -1,14 +1,14 @@
 ---
 uid: ifc-5d-pipeline-overview
-title: Automated 5D pipeline overview
-description: Learn how the automated 5D pipeline turns IFC models, a bill of quantities, and a Primavera P6 programme in SharePoint into a checked cost, schedule, and model report in Power BI.
+title: Automated 5D pipeline in Microsoft Fabric
+description: Learn how the automated 5D pipeline in Microsoft Fabric turns IFC models, a bill of quantities, and a Primavera P6 programme in SharePoint into a checked cost, schedule, and model report in Power BI.
 keywords: 5D BIM pipeline, automated 5D, IFC cost, bill of quantities, BoQ, Primavera P6, earned value, Microsoft Fabric, Power BI, SharePoint, Uniclass, QA report
 canonical_url: https://docs.flinker.app/docs/IFC_5DPipeLine.html
 ---
 
-# Automated 5D pipeline overview
+# Automated 5D pipeline in Microsoft Fabric
 
-The automated 5D pipeline takes three things your project already produces, the IFC models, the bill of quantities (BoQ), and the programme, and turns them into one live picture of cost and progress. You save the files in SharePoint. The pipeline checks them against each other, publishes the results, and tells you exactly what to fix.
+The automated 5D pipeline runs in Microsoft Fabric. It takes three things your project already produces, the IFC models, the bill of quantities (BoQ), and the programme, and turns them into one live picture of cost and progress. You save the files in SharePoint. Fabric checks them against each other, publishes the results to Power BI, and tells you exactly what to fix.
 
 This article explains what the pipeline does at each stage and how to read its results.
 
@@ -140,6 +140,7 @@ Save the corrected file in its SharePoint folder. The next run checks it and upd
 
 ## Related content
 
-- [Power BI semantic models](IFC_SharedSemanticModel.md)
+- [Set up a shared IFC semantic model in Power BI](xref:IFC_SharedSemanticModel)
+- [Optimize IFC files to IFCZIP in Microsoft Fabric](xref:IFC_to_IFCZIP_Optimizer)
 - [4D construction dashboard](xref:IFC_4DPlanning)
 - [Use the 3D IFC Viewer with Power BI](ifc-viewer-usage-for-power-bi.md)

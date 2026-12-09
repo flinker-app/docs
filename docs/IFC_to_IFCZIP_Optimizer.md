@@ -1,100 +1,119 @@
 ---
 uid: IFC_to_IFCZIP_Optimizer
-title: Optimize IFC models for the Power BI IFC Viewer
-description: Strip property data from IFC or IFCZIP files inside a Microsoft Fabric notebook and hand smaller, faster-loading .ifczip archives to Power BI. Explore the sample report and see how the LTU A-House services set drops from megabytes to a fraction of the size.
-keywords: IFCZIP optimizer, IFC memory Power BI, IfcOpenShell property remove, Microsoft Fabric notebook, BIM viewer memory footprint, ifczip vs ifc, Power BI IFC Viewer performance
+title: Optimize IFC files to IFCZIP in Microsoft Fabric
+description: Use a Microsoft Fabric notebook to remove property data from IFC or IFCZIP files and save them as smaller .ifczip archives that load faster in the Power BI IFC Viewer.
+keywords: Microsoft Fabric notebook, IFCZIP optimizer, IFC memory Power BI, IfcOpenShell property remove, BIM viewer memory footprint, ifczip vs ifc, Power BI IFC Viewer performance
 canonical_url: https://docs.flinker.app/docs/IFC_to_IFCZIP_Optimizer.html
 ---
 
-# Optimize IFC models for the Power BI IFC Viewer
+# Optimize IFC files to IFCZIP in Microsoft Fabric
 
-Full IFC models carry more data than the Power BI IFC Viewer actually renders. Property sets, quantity values, classifications, and reference documents all get parsed into memory even though none of them show on screen. This page describes a lighter path: strip that data once inside a Microsoft Fabric notebook, package the trimmed model as an `.ifczip` archive, and hand a smaller file to Power BI. Nothing about how the model looks changes.
+Use a Microsoft Fabric notebook to make IFC files smaller before you load them in the Power BI IFC Viewer. The notebook removes data that the 3D viewer never shows, such as property sets, quantities, and classifications, and saves the result as an `.ifczip` archive. The model looks the same in the viewer, and the file is typically 5 to 10 times smaller.
+
+## When to use IFCZIP files
+
+Use `.ifczip` files when the report is driven by geometry, such as 3D navigation, element selection, GUID-based highlighting, or BCF integration. The optimizer keeps materials, styles, and the spatial structure, so these visuals work the same as with the full IFC file.
+
+Keep the full `.ifc` file when the report uses property sets, quantity sets, or classifications in slicers or tables. The optimizer removes these values, so visuals that use them show blanks.
 
 ## Explore the sample report
 
-Below is a report loading the LTU A-House services set after each file has been passed through the optimizer. Switch between models with the Filename slicer and watch how quickly the viewer swaps datasets even for the heavier mechanical services.
+This report loads the LTU A-House building services models after optimization. Use the **Filename** slicer to switch between models.
 
 <iframe title="IFC&IFCZIP_Parser" width="100%" height="540" src="https://app.powerbi.com/view?r=eyJrIjoiOTZmNDg5NzQtNTQxNS00NjQ3LWE2NTItYzg1ZWVmODllOTc4IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
 
-Every model in the report was processed end to end through the workflow described further down. Their before/after footprints are:
-
 | Model | Source IFC size | Optimized `.ifczip` size |
-|------|----------------|------------------------|
-| LTU A-House – Air        | 24.2 MB | 4.36 MB |
-| LTU A-House – Cooling    | 30.8 MB | 5.69 MB |
-| LTU A-House – Ducting    | 7.99 MB | 1.39 MB |
-| LTU A-House – Heating    | 32.6 MB | 6.04 MB |
-| LTU A-House – K-modell   | 30.9 MB | 3.24 MB |
-| LTU A-House – Plumbing   | 69.6 MB | 12.8 MB |
-| LTU A-House – Redesign   | 173.0 MB | 32.3 MB |
-| LTU A-House – Sanitation | 25.7 MB | 5.10 MB |
-| LTU A-House – Voids      | 24.1 MB | 4.35 MB |
+|---|---|---|
+| LTU A-House Air | 24.2 MB | 4.36 MB |
+| LTU A-House Cooling | 30.8 MB | 5.69 MB |
+| LTU A-House Ducting | 7.99 MB | 1.39 MB |
+| LTU A-House Heating | 32.6 MB | 6.04 MB |
+| LTU A-House K-modell | 30.9 MB | 3.24 MB |
+| LTU A-House Plumbing | 69.6 MB | 12.8 MB |
+| LTU A-House Redesign | 173.0 MB | 32.3 MB |
+| LTU A-House Sanitation | 25.7 MB | 5.10 MB |
+| LTU A-House Voids | 24.1 MB | 4.35 MB |
 
-The reduction comes from two effects that stack together. Removing the property entities cuts the number of STEP lines the underlying IFC contains, and repackaging the result as `.ifczip` applies deflate compression on top. Across the LTU A-House set the combined effect settles around a 5x to 10x reduction with no visible difference in the viewer.
+The size drops for two reasons. Removing the property entities removes many lines from the IFC file, and the `.ifczip` archive compresses the rest. Across these models, the files are 5 to 10 times smaller, with no visible difference in the viewer.
 
 ## What the optimizer removes and keeps
 
-The optimizer targets everything the Power BI IFC Viewer never draws:
+### Removed
 
-* Every `IfcPropertySet` and quantity set attached to a product.
-* Every property value (`IfcPropertySingleValue`, `IfcPropertyEnumeratedValue`, and the rest of `IfcProperty`) and every physical quantity under `IfcPhysicalQuantity`.
-* Every `IfcClassification`, `IfcClassificationReference`, `IfcDocumentInformation`, `IfcDocumentReference`, `IfcLibraryInformation`, and `IfcLibraryReference`.
-* The relationships that used to tie those entities to products: `IfcRelDefinesByProperties`, `IfcRelAssociatesClassification`, `IfcRelAssociatesDocument`, `IfcRelAssociatesLibrary`, and their siblings.
+- Property sets and quantity sets attached to products.
+- Property values, such as `IfcPropertySingleValue`, `IfcPropertyEnumeratedValue`, and other `IfcProperty` types, and physical quantities under `IfcPhysicalQuantity`.
+- Classifications, documents, and libraries: `IfcClassification`, `IfcClassificationReference`, `IfcDocumentInformation`, `IfcDocumentReference`, `IfcLibraryInformation`, and `IfcLibraryReference`.
+- The relationships that link these entities to products, such as `IfcRelDefinesByProperties`, `IfcRelAssociatesClassification`, `IfcRelAssociatesDocument`, and `IfcRelAssociatesLibrary`.
 
-Everything the viewer relies on is preserved: geometry, spatial hierarchy from `IfcSite` down to `IfcSpace`, object identifiers (`GlobalId`, `Name`, `Tag`), material assignments, appearance styles, type objects, and the owner history metadata. The IFC schema of the input (IFC2X3, IFC4, IFC4X3) also carries through unchanged.
+### Kept
 
-## The optimization pipeline
+- Geometry.
+- The spatial structure from `IfcSite` down to `IfcSpace`.
+- Object identifiers: `GlobalId`, `Name`, and `Tag`.
+- Material assignments, appearance styles, and type objects.
+- Owner history.
+- The IFC schema of the source file: IFC2X3, IFC4, or IFC4X3.
 
-A Microsoft Fabric notebook uses [IfcOpenShell](https://ifcopenshell.org/) to open the source IFC or IFCZIP, remove the entities listed above in a safe order so no inverse references end up dangling, and repackage the result as a `.ifczip` archive. Two cells do the work:
+## How the notebook works
 
-1. Install the optimizer wheel.
-2. Call `optimize_ifc(source, output)` and validate the result.
+The Fabric notebook uses [IfcOpenShell](https://ifcopenshell.org/) to open the IFC or IFCZIP file. It removes the entities in a safe order, so no references point to deleted entities, and saves the result as an `.ifczip` archive.
 
-The output `.ifczip` sits next to the input in the same folder and can be pointed at from any Power BI IFC Viewer template that already accepts IFC files.
+The notebook has two code cells:
 
-## Run the optimizer in Fabric
+- The first cell installs the optimizer package.
+- The second cell calls `optimize_ifc(source, output)` and validates the result.
 
-### Option A: Import the shared notebook
+## Prerequisites
 
-The fastest path is to import the provided `.ipynb` straight into your workspace.
+- A Microsoft Fabric workspace on a Fabric capacity or a Fabric trial.
+- The `IFC_to_IFCZIP_Optimizer_Notebook.ipynb` notebook.
+- The optimizer package, `ifc_optimizer-0.1.0-py3-none-any.whl`.
+- The IFC or IFCZIP file that you want to optimize.
 
-In your Fabric workspace, open the **Import status** panel and click **Upload**. Select the `IFC_to_IFCZIP_Optimizer_Notebook.ipynb` file from your local drive. Once uploaded, the notebook appears in your workspace items list. *Figure 1* shows the sequence: click **Upload** (arrow 1), pick the `.ipynb` file (arrow 2), and confirm it appears in the workspace items list (arrow 3).
+## Import the notebook
 
-![Upload the .ipynb file and confirm it appears in the workspace](../_media/Import_a_Notebook1.png)
+1. In your Fabric workspace, select **Import** > **Notebook** > **From this computer**.
 
-*Figure 1: Notebook upload workflow.*
+   ![Screenshot of a Fabric workspace with the Import menu open and From this computer selected.](../_media/Import_a_Notebook1.png)
 
-If the Import status panel is not visible, open it from the workspace toolbar via **Import**, then **Notebook**, then **From this computer**, a similar example to load a notebook from your pc is shown in *Figure 2*.
+2. In the **Import status** pane, select **Upload**, and then choose `IFC_to_IFCZIP_Optimizer_Notebook.ipynb`.
+3. Check that the notebook appears in the workspace item list.
 
-![Import a notebook from the workspace toolbar](../_media/Import_a_Notebook2.png)
+   ![Screenshot of the Import status pane with numbered markers for Upload, the notebook file, and the imported notebook in the workspace list.](../_media/Import_a_Notebook2.png)
 
-*Figure 2: Workspace toolbar Import menu navigation.*
+## Upload the files and run the notebook
 
-Open the imported notebook and switch to the **Resources** tab on the left. Under **Built-in**, click the **...** menu and choose **Upload files**. Upload:
+1. Open the notebook, and in the **Explorer** pane, select **Resources**.
+2. Next to **Built-in**, select **...** > **Upload files**.
+3. Upload `ifc_optimizer-0.1.0-py3-none-any.whl` and your source `.ifc` or `.ifczip` file, for example `LTU_A-House_Redesign.ifc`.
+4. In the second code cell, change the source file name to the name of the file that you uploaded.
+5. Select **Run all**.
 
-* `ifc_optimizer-0.1.0-py3-none-any.whl` (the optimizer package, required once per notebook).
-* Your source model as either `.ifc` or `.ifczip` (for example `LTU_A-House_Redesign.ifc`).
+The notebook installs the dependencies, optimizes the file, and prints an `OptimizationStats` summary and the validation result. The new `.ifczip` file is saved next to the source file in `./builtin/`, with the same name and the `.ifczip` extension.
 
-Then edit the source-file parameter at the top of the second code cell so it matches the file you just uploaded.
+> [!NOTE]
+> In a notebook's built-in resources, each file can be up to 100 MB, and all files together up to 500 MB. For larger source files, store the file in the `Files` folder of a lakehouse, and change the source path in the notebook.
 
-Both the optimizer wheel and the input model must be present in `./builtin/` before running the notebook.*
+## Add the optimizer to an existing notebook
 
-Click **Run all**. The notebook installs the dependencies, runs the optimization, and prints an `OptimizationStats` summary followed by the validation output. The generated `.ifczip` appears next to the input inside `./builtin/`, with the same base name and an `.ifczip` extension.
+If you already process IFC files in a Fabric notebook, add the optimizer to it.
 
-### Option B: Add optimization to an existing pipeline
+1. Upload `ifc_optimizer-0.1.0-py3-none-any.whl` to the notebook resources, and install it once per notebook.
+2. Call `optimize_ifc(source, output)` with the path of your source file. The function accepts `.ifc` and `.ifczip` files and writes an `.ifczip` file to the output path.
+3. Call `validate_ifczip(output)` to check the archive and confirm that no property entities are left.
 
-If you already have a Fabric notebook that ingests IFC files, upload `ifc_optimizer-0.1.0-py3-none-any.whl` alongside your source model, install it once per notebook, and call `optimize_ifc(source, output)` on the input path. The function accepts both `.ifc` and `.ifczip` sources and writes a valid `.ifczip` archive to the output path you choose. Call `validate_ifczip(output)` afterwards to confirm the archive integrity and that no property entities survived.
+## Load the IFCZIP file in Power BI
 
-> **Built-in resources size limits:** A single file uploaded to a notebook's Built-in resources is capped at **100 MB**, with **500 MB** total. For sources larger than 100 MB, store the input inside a Lakehouse `Files/` folder and adjust the source path accordingly.
+The Power BI IFC Viewer template accepts `.ifczip` files in the same `Filepath` parameter as `.ifc` files.
 
-## Point your Power BI report at the optimized file
+1. In Power BI Desktop, select **Home** > **Transform data** > **Edit parameters**.
+2. Paste the URL or full path of the `.ifczip` file into `Filepath`, and then select **OK**.
+3. Select **Refresh**.
 
-The Power BI IFC Viewer template accepts `.ifczip` through the same `Filepath` parameter used for raw IFC files. Paste the URL or full path of the optimized archive into `Filepath` and click **Refresh**. The viewer opens the archive, reads the `.ifc` inside, and renders the model.
+The report extracts the IFC file from the archive and shows the model. You can load `.ifczip` and `.ifc` files in the same report, because both produce the same columns.
 
-Loading a mix of `.ifczip` and `.ifc` in the same report works out of the box because the report unwraps the archive before parsing, so both sources produce identical column schemas. For the full parameter, slicer, and visual setup walkthrough, see [Build reports with the IFC Viewer](https://docs.flinker.app/docs/ifc-viewer-usage-for-power-bi.html).
+## Related content
 
-## Choosing between `.ifczip` and raw `.ifc`
-
-Choose `.ifczip` whenever the report is driven by geometry: 3D navigation, element selection, GUID-based highlighting, or BCF integration. Every visual you can build against a full IFC also works against the optimized archive, since materials, styles, and spatial structure are preserved.
-
-Keep the full `.ifc` when the report also drives slicers or tables off property sets, quantity sets, or classifications. Those values are stripped by the optimizer, so any visual that depends on them will read blank. For dashboards that need both a fast 3D view and rich attribute filtering.
+- [Use the 3D IFC Viewer with Power BI](ifc-viewer-usage-for-power-bi.md)
+- [IFC refresh and load times in Power BI](ifc-viewer-optimization-and-load-times-for-power-bi.md)
+- [Automated 5D pipeline in Microsoft Fabric](xref:ifc-5d-pipeline-overview)

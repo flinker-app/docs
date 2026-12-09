@@ -51,7 +51,7 @@ Folder loading requires the IFC connector (`.mez`) and Pro features. After the c
 
 ![Screenshot of Power BI Edit Parameters for folder loading](/_media/edit-parameters-in-power-bi-connector-for-folder-loading.png)
 
-For more information about the connector, see [Load complete IFC data with the Power BI data extension](ifc-viewer-data-extension-for-power-bi.md).
+For more information about the connector, see [Load complete IFC data with the IFC connector](ifc-viewer-data-extension-for-power-bi.md).
 
 If your report opens with an active filter, connect that filter to the IFC files by `Filepath` or `Filename`. For details, see [Load and filter one or multiple IFC files in Power BI](ifc-viewer-filter-multiple-ifc-files-power-bi.md).
 

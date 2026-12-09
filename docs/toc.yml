@@ -141,15 +141,15 @@
 - name: Power BI semantic models
   href: IFC_SharedSemanticModel.md
   items:
-    - name: Load complete IFC data in Power BI
+    - name: Load complete IFC data with the IFC connector
       href: ifc-viewer-data-extension-for-power-bi.md
-    - name: Optimize IFC data in Power BI
+    - name: IFC refresh and load times
       href: ifc-viewer-optimization-and-load-times-for-power-bi.md
-    - name: Connect IFC data from Excel to Power BI
-      href: ifc-excel-power-bi.md
-    - name: IFC to IFCZIP optimizer
+- name: Microsoft Fabric
+  items:
+    - name: Optimize IFC files to IFCZIP in Fabric
       href: IFC_to_IFCZIP_Optimizer.md
-    - name: Automated 5D pipeline
+    - name: Automated 5D pipeline in Fabric
       href: IFC_5DPipeLine.md
 - name: Excel analysis
   href: ifc-viewer-for-microsoft-excel.md
