@@ -13,7 +13,7 @@ The viewer includes [IFC MCP](ifc-mcp.md), the local server that gives AI apps t
 
 ## Prerequisites
 
-- Open IFC Viewer from the [Microsoft Store](https://apps.microsoft.com/detail/9NDXQRVVRQ0J), version 1.0.11 or later. For large user groups, see [Deploy Open IFC Viewer for Windows to your organization](deploy-open-ifc-viewer-for-windows.md).
+- [Open IFC Viewer for Windows](open-ifc-viewer-for-windows.md) from the [Microsoft Store](https://apps.microsoft.com/detail/9NDXQRVVRQ0J), version 1.0.11 or later. For large user groups, see [Deploy Open IFC Viewer for Windows to your organization](deploy-open-ifc-viewer-for-windows.md).
 - One of the supported AI apps, installed and signed in.
 - An IFC file on your computer or on a drive that you can reach from File Explorer.
 
@@ -78,6 +78,14 @@ Find elements with missing names or classifications.
 Show me a top-down plan view of the first floor.
 Create a CSV room-area report from this model.
 ```
+
+You can send these requests one at a time or together in one message. The assistant shows each step where it uses IFC MCP, and then summarizes the result.
+
+![Screenshot of a Claude Desktop chat that uses IFC MCP three times and then reports the element counts and a room-area report for the model](/_media/open-ifc-viewer-claude-desktop-chat.png)
+
+The viewer shows the model and the requested view. In this example, the title bar shows **Claude Desktop connected** and the viewer shows the first floor plan that the assistant set up.
+
+![Screenshot of Open IFC Viewer showing a top-down first floor plan that Claude Desktop applied, with Claude Desktop connected in the title bar](/_media/open-ifc-viewer-claude-desktop-plan-view.png)
 
 ## What to expect
 
@@ -154,6 +162,7 @@ The viewer was updated. Follow the steps in [Reconnect after a viewer update](#r
 
 ## Next steps
 
+- [Learn what Open IFC Viewer for Windows can do](open-ifc-viewer-for-windows.md)
 - [Learn what IFC MCP can do](ifc-mcp.md)
 - [Set up IFC MCP manually for other MCP clients](ifc-mcp-setup.md)
 - [Learn about BCF viewpoints and view states](bcf-viewpoints.md)

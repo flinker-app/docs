@@ -137,7 +137,7 @@ You can use IFC Viewer across Microsoft 365 and custom app workflows.
 | Environment | Use case |
 |---|---|
 | Online viewer | Open IFC files quickly for browser-based model review. |
-| Desktop app | Review large local files and multi-GB IFC datasets. Admins can [deploy Open IFC Viewer for Windows](deploy-open-ifc-viewer-for-windows.md) to large user groups. |
+| Desktop app | Review large local files and multi-GB IFC datasets with [Open IFC Viewer for Windows](open-ifc-viewer-for-windows.md). |
 | SharePoint | View models from document libraries and SharePoint pages. |
 | Microsoft Teams | Review shared project models in channel workflows. |
 | Power BI and Excel | Connect model geometry with reporting, schedule, cost, and spreadsheet analysis. |

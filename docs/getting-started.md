@@ -16,6 +16,7 @@ Start with the path that matches your role and rollout goal.
 | Plan an admin deployment | [Admin deployment overview](it-admin-quickstart.md) |
 | Review IFC models in SharePoint | [IFC Viewer for SharePoint](ifc-viewer-for-sharepoint.md) |
 | Review IFC models in Teams | [IFC Viewer for Microsoft Teams](ifc-viewer-for-teams.md) |
+| Review large local IFC models on Windows | [Open IFC Viewer for Windows](open-ifc-viewer-for-windows.md) |
 | Pre-install the Windows desktop app for large user groups | [Deploy Open IFC Viewer for Windows](deploy-open-ifc-viewer-for-windows.md) |
 | Build BIM dashboards in Power BI | [IFC Viewer Visual for Power BI](ifc-power-bi.md) |
 | Manage SharePoint access and external sharing | [ISO 19650](share-features.md) |

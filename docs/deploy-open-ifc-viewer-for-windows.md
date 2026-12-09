@@ -7,9 +7,9 @@ canonical_url: https://docs.flinker.app/docs/deploy-open-ifc-viewer-for-windows.
 
 # Deploy Open IFC Viewer for Windows to your organization
 
-Open IFC Viewer is the Windows desktop app for reviewing IFC models, BCF issues, IDS checks, drawings, and point clouds from local files. It is published in the Microsoft Store by Flinker Apps.
+Use this article to install Open IFC Viewer for Windows for many users at once. The app is published in the Microsoft Store by Flinker Apps. Microsoft Intune is the recommended method because it pre-installs the app and needs no action from users.
 
-Use this article to install the app for many users at once. Microsoft Intune is the recommended method because it pre-installs the app and needs no action from users.
+For what the app does and which file types it opens, see [Open IFC Viewer for Windows](open-ifc-viewer-for-windows.md).
 
 > [!div class="nextstepaction"]
 > [View Open IFC Viewer in the Microsoft Store](https://apps.microsoft.com/detail/9NDXQRVVRQ0J)
@@ -85,6 +85,8 @@ Share the [Open IFC Viewer Store link](https://apps.microsoft.com/detail/9NDXQRV
 3. Select **Open IFC file** and open a test model.
 4. In File Explorer, right-click an `.ifc` file and select **Open with** > **Open IFC Viewer**.
 
+For the full list of file types that the app registers, see [Supported file types](open-ifc-viewer-for-windows.md#supported-file-types).
+
 ## Keep the app up to date
 
 The Microsoft Store updates Open IFC Viewer automatically. This also applies to apps that Intune or WinGet installed.
@@ -92,18 +94,6 @@ The Microsoft Store updates Open IFC Viewer automatically. This also applies to 
 Do not enable the **Turn off Automatic Download and Install of updates** policy on these devices. With that policy, the app stays on the installed version.
 
 After an update, users who connected an AI app see **Reconnect AI app** in the title bar. They select it once to update the connection. See [Use Open IFC Viewer for Windows with AI apps](use-open-ifc-viewer-with-ai-apps.md#reconnect-after-a-viewer-update).
-
-## File types the app opens
-
-Open IFC Viewer registers as an **Open with** app for these file types. Users can also set it as the default app for a file type in Windows.
-
-| File type | Use |
-|---|---|
-| `.ifc`, `.ifczip` | IFC models |
-| `.bcf`, `.bcfzip` | BCF issues and viewpoints |
-| `.ids` | IDS validation files |
-| `.pdf`, `.dxf`, `.dwg` | Plans and drawings |
-| `.las`, `.laz`, `.ply`, `.xyz` | Point clouds |
 
 ## Data protection
 
@@ -129,6 +119,6 @@ winget uninstall --name "Open IFC Viewer"
 
 ## Next steps
 
+- [Learn what Open IFC Viewer for Windows can do](open-ifc-viewer-for-windows.md)
 - [Use Open IFC Viewer for Windows with AI apps](use-open-ifc-viewer-with-ai-apps.md)
 - [Review the admin deployment overview](it-admin-quickstart.md)
-- [Learn about IFC model review](ifc-viewer.md)
