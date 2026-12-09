@@ -30,6 +30,8 @@
       href: adding-ifc-viewer-app-from-sharepoint-to-teams.md
     - name: Deploy IFC Viewer Visual for Power BI
       href: ifc-viewer-installation-for-power-bi.md
+    - name: Deploy Open IFC Viewer for Windows
+      href: deploy-open-ifc-viewer-for-windows.md
 - name: App upgrades
   expanded: false
   items:
@@ -194,6 +196,8 @@
   items:
     - name: Set up IFC MCP
       href: ifc-mcp-setup.md
+    - name: Use Open IFC Viewer for Windows with AI apps
+      href: use-open-ifc-viewer-with-ai-apps.md
 - name: Power BI semantic models
   href: IFC_SharedSemanticModel.md
   items:

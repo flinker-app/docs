@@ -9,6 +9,9 @@ canonical_url: https://docs.flinker.app/docs/ifc-mcp-setup.html
 
 IFC MCP runs as a local MCP server from npm. You do not need a separate desktop installer.
 
+> [!TIP]
+> On Windows, Open IFC Viewer includes IFC MCP and connects AI apps for you, without Node.js. See [Use Open IFC Viewer for Windows with AI apps](use-open-ifc-viewer-with-ai-apps.md).
+
 ## Prerequisites
 
 Install Node.js 18.20 or newer from the [official Node.js download page](https://nodejs.org/en/download). Choose the LTS version for your operating system.

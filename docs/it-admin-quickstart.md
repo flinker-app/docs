@@ -1,6 +1,6 @@
 ---
 title: Admin deployment overview
-description: Overview for administrators planning Flinker IFC Viewer deployments across SharePoint Online, OneDrive for work or school, Microsoft Teams, and Microsoft Power BI.
+description: Overview for administrators planning Flinker IFC Viewer deployments across SharePoint Online, OneDrive for work or school, Microsoft Teams, Microsoft Power BI, and Windows devices.
 ---
 
 # Admin deployment overview
@@ -28,6 +28,7 @@ The components are independent from each other. Install only the components requ
 | IFC File Handler for SharePoint Online and OneDrive for work or school | Open IFC files from SharePoint Online or OneDrive for work or school by clicking the file name. | Global Administrator or Application Administrator grants Microsoft Entra ID admin consent for the required file access permissions. [Installation guide](./ifc-file-handler-for-sharepoint.md) |
 | IFC Viewer for Microsoft Teams | Embed IFC and BCF model viewing in Microsoft Teams channels and group chats. | Teams Administrator approves and deploys the Teams app with an app setup policy or team template. Global Administrator or Application Administrator grants Microsoft Entra ID admin consent for the required file access permissions. [Installation guide](./setting-up-the-ifc-viewer-in-microsoft-teams.md) |
 | IFC Viewer Visual for Power BI | Display IFC models inside Microsoft Power BI reports with a custom visual. | Fabric Administrator adds the visual to organizational visuals or allows report creators to add it from AppSource through tenant settings. [Deployment guide](./ifc-viewer-installation-for-power-bi.md) |
+| Open IFC Viewer for Windows | Review large local IFC models, BCF issues, drawings, and point clouds in a desktop app, and connect AI apps to local IFC files. | Intune Administrator assigns the Microsoft Store app to user or device groups. Scripted installs can use WinGet. [Deployment guide](./deploy-open-ifc-viewer-for-windows.md) |
 
 ## Data protection
 
