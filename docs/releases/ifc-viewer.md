@@ -1,4 +1,10 @@
- ### v4.0.38 - 2026-12-03
+ ### v4.1.0 - 2026-12-11
+
+- Warm up the GPU before timing benchmark gestures
+- Feat/usd glb realistic rendering
+
+
+### v4.0.38 - 2026-12-03
 
 - Fit the camera to offscreen filter results
 
