@@ -89,7 +89,12 @@ readonly static supportedFileTypes: readonly (
   | ".las"
   | ".laz"
   | ".ply"
-  | ".xyz")[];
+  | ".xyz"
+  | ".glb"
+  | ".usd"
+  | ".usda"
+  | ".usdc"
+  | ".usdz")[];
 ```
 
 Supported file extensions for host upload controls.
