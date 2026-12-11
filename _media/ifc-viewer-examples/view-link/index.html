@@ -93,7 +93,7 @@ bim-grid#ifc-viewer { display: block; position: absolute; inset: 0; width: 100%;
 <h2>Sources and license notices</h2><p class="note"><a href="https://github.com/buildingsmart-community/Community-Sample-Test-Files/blob/7ddf57a201f88a0c213d5322b02ed15e94a60a40/IFC%202.3.0.1%20(IFC%202x3)/Esplanades/1807_EP_AR_v18.ifc" target="_blank" rel="noopener noreferrer">© Esplan · 12 MB</a> · <a href="https://github.com/buildingsmart-community/Community-Sample-Test-Files/blob/7ddf57a201f88a0c213d5322b02ed15e94a60a40/LICENSE" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
 </template>
 <script type="module">
-import { Viewer, bcf } from 'https://cdn.flinker.app/ifc-viewer/v4.0.28/ifc-viewer.es.js';
+import { Viewer, bcf } from 'https://cdn.flinker.app/ifc-viewer/v4.1.0/ifc-viewer.es.js';
 
 const { assets } = JSON.parse(document.getElementById('example-data').textContent);
 const viewer = new Viewer('#ifc-viewer');
@@ -165,7 +165,15 @@ async function loadExampleFile(name, url, load = blob => viewer.add(name, blob),
             }
         }
         action = 'open';
-        const result = await load(new Blob(chunks, { type }), show);
+        let blob = new Blob(chunks, { type });
+        // GitHub only stores files up to 100 MB, so larger samples are gzipped.
+        // Its raw host serves them as plain bytes, which the page unpacks here.
+        const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+        if (head[0] === 0x1f && head[1] === 0x8b) {
+            await show('Unpacking');
+            blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+        }
+        const result = await load(blob, show);
         if (result?.isError) throw new Error('The viewer could not open the file');
         await viewer.setMessage(null);
         return result;

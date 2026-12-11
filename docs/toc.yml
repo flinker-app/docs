@@ -291,6 +291,12 @@
           href: ifc-viewer-sdk-example-dispose.md
         - name: "Show messages in the viewer"
           href: ifc-viewer-sdk-example-account.md
+        - name: "Check robot clearances on an assembly line"
+          href: ifc-viewer-sdk-example-robotic-assembly-line.md
+        - name: "Walk through a food factory in Realistic mode"
+          href: ifc-viewer-sdk-example-food-production-factory.md
+        - name: "Open a 131 MB logistics warehouse in Realistic mode"
+          href: ifc-viewer-sdk-example-logistics-warehouse.md
       # generated:viewer-examples:end
 
 - name: Copilot for IFC SDK

@@ -129,3 +129,15 @@ items:
     thumbnail: /_media/ifc-viewer-examples/account/thumbnail.webp
     description: "Choose a message type, enter your own text and preview information, success, warning, error or loading messages in the viewer."
     href: ifc-viewer-sdk-example-account.html
+  - name: "Check robot clearances on an assembly line"
+    thumbnail: /_media/ifc-viewer-examples/robotic-assembly-line/thumbnail.webp
+    description: "Measure the clearance between collaborative robots and the safety fence on a battery module assembly line with UR, KUKA, FANUC and Franka arms, opened as GLB or OpenUSD."
+    href: ifc-viewer-sdk-example-robotic-assembly-line.html
+  - name: "Walk through a food factory in Realistic mode"
+    thumbnail: /_media/ifc-viewer-examples/food-production-factory/thumbnail.webp
+    description: "Switch a 176 m long cookie factory with three production lines, 26 mixers, pallet racking and loading docks to Realistic rendering with sunlight, soft shadows and reflections."
+    href: ifc-viewer-sdk-example-food-production-factory.html
+  - name: "Open a 131 MB logistics warehouse in Realistic mode"
+    thumbnail: /_media/ifc-viewer-examples/logistics-warehouse/thumbnail.webp
+    description: "Load NVIDIA’s SimReady warehouse, with 45,000 parts, racks, pallets, forklifts and loading docks, straight from GitHub and walk through it in Realistic rendering."
+    href: ifc-viewer-sdk-example-logistics-warehouse.html

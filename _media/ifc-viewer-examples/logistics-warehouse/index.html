@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open a 131 MB logistics warehouse in Realistic mode</title>
+  <meta name="description" content="Load NVIDIA’s SimReady warehouse, with 45,000 parts, racks, pallets, forklifts and loading docks, straight from GitHub and walk through it in Realistic rendering.">
+
+<style>
+html, body { height: 100%; margin: 0; }
+/* Keep host controls below SDK side panels on narrow screens. */
+#example-viewer-mount { position: absolute; inset: 0; }
+bim-grid#ifc-viewer { display: block; position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.example-ui { position: fixed; z-index: 2; box-sizing: border-box; color: #253041; font: 12px/1.4 system-ui, sans-serif; }
+.example-ui.example-task { right: 10px; bottom: 64px; width: 224px; max-width: calc(100vw - 64px); display: grid; gap: 6px; padding: 10px; background: #fff; border: 1px solid #dfe3e8; border-radius: 4px; box-shadow: 0 1px 5px #14203310; }
+.example-ui :is(h2, p) { margin: 0; }
+.example-ui h2 { font-size: 13px; line-height: 1.3; font-weight: 650; }
+.example-ui p { color: #5a6575; }
+.example-ui button { box-sizing: border-box; min-width: 0; max-width: 100%; font: inherit; padding: 5px 7px; border: 1px solid #cbd2dc; border-radius: 3px; background: #fff; color: #253041; cursor: pointer; }
+.example-ui button:hover { background: #f3f6fa; }
+.example-ui button:focus-visible { outline: 2px solid #3568ba; outline-offset: 2px; }
+.example-ui [hidden] { display: none; }
+.example-ui.example-credit { right: 8px; bottom: 32px; width: max-content; max-width: calc(100vw - 64px); padding: 2px 5px; background: #ffffffdf; border-radius: 2px; font-size: 9px; text-align: right; overflow-wrap: anywhere; }
+.example-ui.example-credit a { color: #566171; }
+@media (max-width: 600px) {
+  .example-ui.example-task { right: 8px; padding: 8px; }
+  .example-ui button { min-height: 30px; }
+}
+</style>
+<!-- generated:example-seo:start -->
+  <link rel="canonical" href="https://viewer.flinker.app/examples/logistics-warehouse/index.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Open a 131 MB logistics warehouse in Realistic mode">
+  <meta property="og:description" content="Load NVIDIA’s SimReady warehouse, with 45,000 parts, racks, pallets, forklifts and loading docks, straight from GitHub and walk through it in Realistic rendering.">
+  <meta property="og:url" content="https://viewer.flinker.app/examples/logistics-warehouse/index.html"><meta property="og:type" content="article">
+  <meta property="og:site_name" content="Flinker IFC Viewer"><meta property="og:image" content="https://viewer.flinker.app/examples/logistics-warehouse/thumbnail.webp">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Open a 131 MB logistics warehouse in Realistic mode">
+  <meta name="twitter:description" content="Load NVIDIA’s SimReady warehouse, with 45,000 parts, racks, pallets, forklifts and loading docks, straight from GitHub and walk through it in Realistic rendering."><meta name="twitter:image" content="https://viewer.flinker.app/examples/logistics-warehouse/thumbnail.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Open a 131 MB logistics warehouse in Realistic mode","description":"Load NVIDIA’s SimReady warehouse, with 45,000 parts, racks, pallets, forklifts and loading docks, straight from GitHub and walk through it in Realistic rendering.","url":"https://viewer.flinker.app/examples/logistics-warehouse/index.html","mainEntityOfPage":"https://viewer.flinker.app/examples/logistics-warehouse/index.html","image":"https://viewer.flinker.app/examples/logistics-warehouse/thumbnail.webp","inLanguage":"en","author":{"@type":"Organization","name":"Flinker","url":"https://www.flinker.app/"}}</script>
+  <!-- generated:example-seo:end -->
+<script type="application/json" id="example-data">
+{
+  "category": "Logistics",
+  "formats": [
+    "GLB"
+  ],
+  "capabilities": [
+    "Warehouses",
+    "Large models",
+    "Realistic rendering",
+    "OpenUSD"
+  ],
+  "audience": "BIM workflow",
+  "order": 31,
+  "viewer": {
+    "assetIds": [
+      "simready-warehouse"
+    ],
+    "presentation": "default"
+  },
+  "assets": [
+    {
+      "id": "simready-warehouse",
+      "name": "SimReady warehouse.glb",
+      "format": "GLB",
+      "bytes": 86064766,
+      "url": "https://raw.githubusercontent.com/flinker-app/ifc-sample-files/9849334293770f14c6f214a46d22f8f0a135c0bb/NVIDIA_SimReady_Warehouse/SimReady%20warehouse.glb.gz",
+      "sha256": "853e35b705b91fa33700453925f1097e1e0d2a0bc0ec63d5dc7373ec190b5761",
+      "sourceUrl": "https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "noticeUrl": "https://viewer.flinker.app/examples/logistics-warehouse/index.html#example-notices",
+      "attribution": "NVIDIA Physical AI SimReady Warehouse OpenUSD Dataset by NVIDIA Corporation, CC BY 4.0. Flinker converted the OpenUSD scene to one compressed GLB.",
+      "notes": "Flinker composed physical_ai_simready_warehouse_01.usd and its 784 layers with the viewer’s OpenUSD reader, including the SimReady MDL materials, left out the small hand-held props, simplified very dense meshes and wrote one GLB with meshopt-compressed, quantized geometry and WebP textures of up to 1024 px. The file is stored gzip-compressed, an 86 MB download that the page unpacks in the browser."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main id="example-viewer-mount" aria-label="Model viewer"><bim-grid id="ifc-viewer"></bim-grid></main>
+<aside class="example-ui example-task" aria-label="Walk into the warehouse">
+<h2>Walk into the warehouse</h2>
+<p>Click the <strong>View</strong> settings button at the top right and choose <strong>Realistic</strong> under <strong>Quality</strong>. Then zoom through a skylight or a dock door into the racking aisles.</p>
+<button id="sample-retry" type="button" hidden>Retry sample</button>
+</aside>
+<div class="example-ui example-credit" aria-label="Sample source and license"><a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01" target="_blank" rel="noopener noreferrer">NVIDIA SimReady Warehouse</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
+<template id="example-guide">
+<h2 data-example-title>Open a 131 MB logistics warehouse in Realistic mode</h2>
+<p data-example-description>Load NVIDIA’s SimReady warehouse, with 45,000 parts, racks, pallets, forklifts and loading docks, straight from GitHub and walk through it in Realistic rendering.</p>
+<h3>Try it</h3><ol><li>Click the View settings button at the top right.</li><li>Choose Realistic under Quality.</li><li>Zoom through a skylight or dock door into the aisles, racks and forklifts.</li></ol><h2>Developer integration</h2><p>Import the GLB warehouse with <code>viewer.add()</code>. The source OpenUSD scene spans 784 layers and 3 GB; the converted GLB is about 131 MB with 45,000 parts and more than 100 million drawn triangles, and loads as one file. It downloads gzip-compressed as 86 MB; the page unpacks it with the browser’s <code>DecompressionStream</code> before passing it to <code>viewer.add()</code>.</p><p>Copy this folder and serve it over HTTP, for example <code>python -m http.server 8080</code>. Open <code>http://localhost:8080/</code>; the SDK and sample downloads require internet access.</p>
+<h3>Model notes</h3><p>The scene is the NVIDIA SimReady warehouse composed from its OpenUSD layers, with racks, pallets, forklifts, trucks and loading docks. Small hand-held props were left out, very dense meshes simplified and textures reduced to keep the download small. NVIDIA does not endorse this example.</p>
+</template>
+<template id="example-notices">
+<h2>Sources and license notices</h2><p><a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01" target="_blank" rel="noopener noreferrer">NVIDIA Physical AI SimReady Warehouse OpenUSD Dataset</a> by NVIDIA Corporation, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Flinker converted the OpenUSD scene to GLB, left out the small hand-held props, simplified dense meshes and re-encoded textures. NVIDIA does not endorse this example.</p>
+</template>
+<script type="module">
+import { Viewer } from "https://cdn.flinker.app/ifc-viewer/v4.1.0/ifc-viewer.es.js";
+// Example-only download feedback. All file parsing remains in the published SDK.
+async function loadExampleFile(name, url, load = blob => viewer.add(name, blob), size = 0) {
+    const show = stage => viewer.setMessage(name + ': ' + stage, { type: 'loading' });
+    const chunks = [], chunkSize = 4 * 1024 * 1024;
+    let offset = 0, attempts = 0, action = 'download', type = '';
+    try {
+        await show('Downloading');
+        while (!size || offset < size) {
+            try {
+                const end = Math.min(offset + chunkSize, size || Infinity) - 1;
+                const response = await fetch(url, {
+                    headers: { Range: 'bytes=' + offset + '-' + end },
+                    cache: 'no-store', signal: AbortSignal.timeout(60000),
+                });
+                if (!response.ok) {
+                    await response.body?.cancel();
+                    // GitHub raw hides Content-Range from browser JavaScript: probe EOF.
+                    if (response.status === 416 && offset && !size) break;
+                    throw Object.assign(new Error('HTTP ' + response.status), { retry: [408, 429].includes(response.status) || response.status >= 500 });
+                }
+                const range = response.headers.get('content-range')?.match(/^bytes (\d+)-(\d+)\/(\d+)$/);
+                if (range && Number(range[1]) !== offset) throw new TypeError('Unexpected byte range');
+                size ||= Number(range?.[3]) || 0;
+                const bytes = await response.arrayBuffer();
+                const expected = response.status === 206 ? (size ? Math.min(chunkSize, size - offset) : 0) : size;
+                if (!bytes.byteLength || (expected && bytes.byteLength !== expected) || (response.status === 206 && bytes.byteLength > chunkSize))
+                    throw new TypeError('Incomplete download at byte ' + offset);
+                if (response.status === 200) chunks.length = 0; // Server ignored Range.
+                chunks.push(bytes);
+                offset = response.status === 200 ? bytes.byteLength : offset + bytes.byteLength;
+                type = response.headers.get('content-type') || '';
+                attempts = 0;
+                if (response.status === 200) break;
+                await show('Downloading' + (size ? ' ' + Math.round(offset / size * 100) + '%' : ''));
+            }
+            catch (error) {
+                if (error.retry === false || ++attempts === 3) throw error;
+                await show('Retrying download');
+                await new Promise(resolve => setTimeout(resolve, 500 * 2 ** (attempts - 1)));
+            }
+        }
+        action = 'open';
+        let blob = new Blob(chunks, { type });
+        // GitHub only stores files up to 100 MB, so larger samples are gzipped.
+        // Its raw host serves them as plain bytes, which the page unpacks here.
+        const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+        if (head[0] === 0x1f && head[1] === 0x8b) {
+            await show('Unpacking');
+            blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+        }
+        const result = await load(blob, show);
+        if (result?.isError) throw new Error('The viewer could not open the file');
+        await viewer.setMessage(null);
+        return result;
+    }
+    catch (error) {
+        throw new Error('Could not ' + action + ' ' + name + (action === 'download' ? ' from ' + url : '') + ': ' + error.message, { cause: error });
+    }
+}
+
+
+const { assets } = JSON.parse(document.getElementById("example-data").textContent);
+
+const viewer = new Viewer('#ifc-viewer');
+window.exampleViewer = viewer;
+document.body.dataset.exampleState = 'loading';
+const imported = new Set();
+const retry = document.querySelector('#sample-retry');
+let running = false;
+async function load() {
+    if (running)
+        return;
+    running = true;
+    retry.hidden = true;
+    document.body.dataset.exampleState = 'loading';
+    try {
+        await viewer.ready;
+        for (const asset of assets) {
+            if (imported.has(asset.id))
+                continue;
+            await loadExampleFile(asset.name, asset.url, blob => viewer.add(asset.name, blob), asset.bytes);
+            imported.add(asset.id);
+        }
+        document.body.dataset.exampleState = 'loaded';
+    }
+    catch (error) {
+        document.body.dataset.exampleState = 'error';
+        await viewer.setMessage(error instanceof Error ? error.message : String(error), { type: 'error' });
+        retry.hidden = false;
+    }
+    finally {
+        running = false;
+    }
+}
+retry.addEventListener('click', () => { void load(); });
+void load();
+  </script>
+</body>
+</html>

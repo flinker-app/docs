@@ -110,7 +110,7 @@ async function withIfcModel(blob, read) {
     }
 }
 
-import { Viewer, bcf } from "https://cdn.flinker.app/ifc-viewer/v4.0.28/ifc-viewer.es.js";
+import { Viewer, bcf } from "https://cdn.flinker.app/ifc-viewer/v4.1.0/ifc-viewer.es.js";
 const { assets: [model] } = JSON.parse(document.getElementById('example-data').textContent);
 // The host builds generated XML documents; the SDK validates and writes the BCF archive.
 function createExampleProject(title, selection = [], identity = {}) {
@@ -180,7 +180,15 @@ async function loadExampleFile(name, url, load = blob => viewer.add(name, blob),
             }
         }
         action = 'open';
-        const result = await load(new Blob(chunks, { type }), show);
+        let blob = new Blob(chunks, { type });
+        // GitHub only stores files up to 100 MB, so larger samples are gzipped.
+        // Its raw host serves them as plain bytes, which the page unpacks here.
+        const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+        if (head[0] === 0x1f && head[1] === 0x8b) {
+            await show('Unpacking');
+            blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+        }
+        const result = await load(blob, show);
         if (result?.isError) throw new Error('The viewer could not open the file');
         await viewer.setMessage(null);
         return result;

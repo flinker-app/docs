@@ -110,7 +110,7 @@ bim-grid#ifc-viewer { display: block; position: absolute; inset: 0; width: 100%;
 <h2>Sources and licence notices</h2><p>Both files are downloaded directly from the official <a href="https://github.com/xeokit/examples/tree/eedeb4dca756d56c7703b312daff22fa31643fef/assets/models/las">xeokit/examples GitHub repository</a>, pinned to revision <code>eedeb4dca756d56c7703b312daff22fa31643fef</code>: <a href="https://github.com/xeokit/examples/blob/eedeb4dca756d56c7703b312daff22fa31643fef/assets/models/las/example-no-1.ifc">example-no-1.ifc</a> and <a href="https://github.com/xeokit/examples/blob/eedeb4dca756d56c7703b312daff22fa31643fef/assets/models/las/example-no-1.laz">example-no-1.laz</a>. The repository’s <a href="https://github.com/xeokit/examples/blob/eedeb4dca756d56c7703b312daff22fa31643fef/lidar/las_Example1_alignPointCloud.html">model and point-cloud alignment example</a> uses the same pair.</p><p>Attribution: Creoox / xeokit example data. Copyright and other rights in the data remain with their original owners. The repository contains an <a href="https://github.com/xeokit/examples/blob/eedeb4dca756d56c7703b312daff22fa31643fef/LICENSE">AGPL-3.0 licence</a>; no separate dataset licence is stated for these files. This page downloads the pinned source bytes without modifying or redistributing the model and scan.</p><p>Source checksums: IFC SHA-256 <code>6d508cd61a93b30eef567b4bcf82fc54b8af98ff99b7dee9c0c57af8383834dc</code>; LAZ SHA-256 <code>50f2a941ff9afe0390da3542ed7b5b576cf5cceb71eecea0955b74fc0bdf015a</code>.</p>
 </template>
 <script type="module">
-import { Viewer } from "https://cdn.flinker.app/ifc-viewer/v4.0.28/ifc-viewer.es.js";
+import { Viewer } from "https://cdn.flinker.app/ifc-viewer/v4.1.0/ifc-viewer.es.js";
 // Example-only download feedback. All file parsing remains in the published SDK.
 async function loadExampleFile(name, url, load = blob => viewer.add(name, blob), size = 0) {
     const show = stage => viewer.setMessage(name + ': ' + stage, { type: 'loading' });
@@ -153,7 +153,15 @@ async function loadExampleFile(name, url, load = blob => viewer.add(name, blob),
             }
         }
         action = 'open';
-        const result = await load(new Blob(chunks, { type }), show);
+        let blob = new Blob(chunks, { type });
+        // GitHub only stores files up to 100 MB, so larger samples are gzipped.
+        // Its raw host serves them as plain bytes, which the page unpacks here.
+        const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+        if (head[0] === 0x1f && head[1] === 0x8b) {
+            await show('Unpacking');
+            blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+        }
+        const result = await load(blob, show);
         if (result?.isError) throw new Error('The viewer could not open the file');
         await viewer.setMessage(null);
         return result;
