@@ -3,7 +3,7 @@
 ## Call Signature
 
 ```ts
-function load<S extends "ids-1.0/ids">(source: string | ArrayBuffer | Uint8Array | Blob, options: Omit<{
+function load<S extends "ids-1.0/ids">(source: string | Uint8Array | ArrayBuffer | Blob, options: Omit<{
   fallbackSpecification?: string;
   limits?: {
      maxEntries?: number;
@@ -61,7 +61,7 @@ Read XML, validating against the pinned official schemas by default.
 
 #### source
 
-`string` \| `ArrayBuffer` \| `Uint8Array` \| `Blob`
+`string` \| `Uint8Array` \| `ArrayBuffer` \| `Blob`
 
 #### options
 
@@ -115,7 +115,7 @@ Read XML, validating against the pinned official schemas by default.
 ## Call Signature
 
 ```ts
-function load(source: string | ArrayBuffer | Uint8Array | Blob, options?: Omit<{
+function load(source: string | Uint8Array | ArrayBuffer | Blob, options?: Omit<{
   fallbackSpecification?: string;
   limits?: {
      maxEntries?: number;
@@ -161,7 +161,7 @@ Read XML, validating against the pinned official schemas by default.
 
 #### source
 
-`string` \| `ArrayBuffer` \| `Uint8Array` \| `Blob`
+`string` \| `Uint8Array` \| `ArrayBuffer` \| `Blob`
 
 #### options?
 

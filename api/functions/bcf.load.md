@@ -13,7 +13,7 @@ function load<S extends
   | "bcf-3.0/markup"
   | "bcf-3.0/project"
   | "bcf-3.0/version"
-  | "bcf-3.0/visinfo">(source: string | ArrayBuffer | Uint8Array | Blob, options: Omit<{
+  | "bcf-3.0/visinfo">(source: string | Uint8Array | ArrayBuffer | Blob, options: Omit<{
   fallbackSpecification?: string;
   limits?: {
      maxEntries?: number;
@@ -334,7 +334,7 @@ Read XML or a BCF archive, validating against the pinned official schemas by def
 
 #### source
 
-`string` \| `ArrayBuffer` \| `Uint8Array` \| `Blob`
+`string` \| `Uint8Array` \| `ArrayBuffer` \| `Blob`
 
 #### options
 
@@ -641,7 +641,7 @@ Read XML or a BCF archive, validating against the pinned official schemas by def
 ## Call Signature
 
 ```ts
-function load(source: string | ArrayBuffer | Uint8Array | Blob, options?: Omit<{
+function load(source: string | Uint8Array | ArrayBuffer | Blob, options?: Omit<{
   fallbackSpecification?: string;
   limits?: {
      maxEntries?: number;
@@ -987,7 +987,7 @@ Read XML or a BCF archive, validating against the pinned official schemas by def
 
 #### source
 
-`string` \| `ArrayBuffer` \| `Uint8Array` \| `Blob`
+`string` \| `Uint8Array` \| `ArrayBuffer` \| `Blob`
 
 #### options?
 

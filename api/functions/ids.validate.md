@@ -3,8 +3,8 @@
 ```ts
 function validate(source: 
   | string
-  | ArrayBuffer
   | Uint8Array
+  | ArrayBuffer
   | Blob
   | {
   entries: Record<string, 
@@ -154,8 +154,8 @@ Check XML structure and XSD constraints. This does not evaluate IFC models or ce
 ### source
 
   \| `string`
-  \| `ArrayBuffer`
   \| `Uint8Array`
+  \| `ArrayBuffer`
   \| `Blob`
   \| \{
   `entries`: `Record`\<`string`, 
