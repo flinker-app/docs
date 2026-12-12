@@ -1,4 +1,10 @@
- ### v4.1.0 - 2026-12-11
+ ### v4.1.1 - 2026-12-12
+
+- Add a GLB viewer landing page and refresh the DWG viewer page
+- Reduce flicker in the IFC viewer
+
+
+### v4.1.0 - 2026-12-11
 
 - Warm up the GPU before timing benchmark gestures
 - Feat/usd glb realistic rendering
