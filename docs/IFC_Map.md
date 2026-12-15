@@ -11,7 +11,21 @@ canonical_url: https://docs.flinker.app/docs/IFC_Map.html
 <iframe title="ifcviewer_GIS-Map" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiZTgxZWMwMmItZDZmMC00NDBmLTlhY2YtNWFiYjkzMTg1ZTEzIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
 
 > [!NOTE]
-> The live report opens in a few seconds. Select a project in the table to load its 3D model, which takes about 15 seconds.
+> The live report opens in a few seconds. Select a project in the table to load its 3D model. The model appears after about 3 seconds and finishes loading after about 6 seconds.
+
+## Report version, file size, and refresh time
+
+The live report is Map v2.1.0, built on SharedIFC v2.0.0 with IFC Viewer 3.5.2.39. It uses sample models from sixty5.
+
+3D load time in the live report: after you select a project, the model appears after about 3 seconds and finishes loading after about 6 seconds. These times are for a first visit in a browser with an empty cache.
+
+| Input files (exact size) | Power BI Desktop | Pro workspace, manual | Pro workspace, scheduled | Fabric workspace, manual | Fabric workspace, scheduled |
+|---|---|---|---|---|---|
+| 10 IFC files, 583,129,276 bytes | 3.7 min | 5.1 min | 19-21 min | 4.5-4.8 min | 9-14.5 min |
+
+Scheduled refresh is supported in the Power BI service. The live report refreshes every day at 05:00 UTC.
+
+Power BI Desktop is a full refresh in Power BI Desktop on a laptop with an Intel Core i7 processor (20 cores) and 64 GB of RAM. Pro workspace is the demo workspace in the Power BI service on a Pro license, which uses shared capacity. Fabric workspace is the same workspace moved to a Fabric capacity, which gives it dedicated resources. Manual is one report refreshed on its own. Scheduled is the daily 05:00 UTC run, where all eight demo reports refresh at the same time and share resources, so each report takes longer.
 
 ## Overview
 The **IFC GIS Dashboard** is a specialized solution designed to manage and visualize portfolios of construction projects. Using multiple files in the same query, this dashboard extracts geospatial metadata and project attributes embedded deep within IFC files to create a unified, map-based portfolio view.

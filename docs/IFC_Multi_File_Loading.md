@@ -11,11 +11,25 @@ canonical_url: https://docs.flinker.app/docs/IFC_Multi_File_Loading.html
 <iframe title="ifc-large" style="width: 100%; aspect-ratio: 16 / 10;" width="100%" src="https://app.powerbi.com/view?r=eyJrIjoiNDljZDU0ZmQtZjQzYi00MDljLWFiMjMtN2IyOGM0YWMxZjU2IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
 
 > [!NOTE]
-> The 3D model in the live report takes about 30 seconds to load the first time. The charts and tables appear first.
+> The charts and tables in the live report appear first. The 3D model appears after about 20 seconds and finishes loading after about 30 seconds.
 
 This report template is built to handle real projects with multiple IFC models (discipline splits, versions, or separate buildings) while keeping analysis fast and visual.
 
 Use it as a starting point for quantity takeoff, model validation, and quick exploration of element properties across many files.
+
+## Report version, file size, and refresh time
+
+The live report is Multi-file loading v2.1.0, built on SharedIFC v2.0.0 with IFC Viewer 3.5.2.39. It uses sample models from sixty5.
+
+3D load time in the live report: the model appears after about 20 seconds and finishes loading after about 30 seconds. These times are for a first visit in a browser with an empty cache.
+
+| Input files (exact size) | Power BI Desktop | Pro workspace, manual | Pro workspace, scheduled | Fabric workspace, manual | Fabric workspace, scheduled |
+|---|---|---|---|---|---|
+| 9 IFC files, 49,876,761 bytes | 5.9 min | 0.6 min | 14-15 min | 0.4 min | 5-6 min |
+
+Scheduled refresh is supported in the Power BI service. The live report refreshes every day at 05:00 UTC.
+
+Power BI Desktop is a full refresh in Power BI Desktop on a laptop with an Intel Core i7 processor (20 cores) and 64 GB of RAM. Pro workspace is the demo workspace in the Power BI service on a Pro license, which uses shared capacity. Fabric workspace is the same workspace moved to a Fabric capacity, which gives it dedicated resources. Manual is one report refreshed on its own. Scheduled is the daily 05:00 UTC run, where all eight demo reports refresh at the same time and share resources, so each report takes longer.
 
 ## Main advantages
 

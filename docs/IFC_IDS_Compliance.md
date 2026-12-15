@@ -11,9 +11,23 @@ canonical_url: https://docs.flinker.app/docs/IFC_IDS_Compliance.html
 <iframe title="IFC-IDS_Attribute-Property-material_Check" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiMzU4ODQ1NjYtZDM1OS00NDBiLWE4YWUtNzY2NDliMGQ1OTI3IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
 
 > [!NOTE]
-> The 3D model in the live report takes about 45 seconds to load the first time. The charts and tables appear first.
+> The charts and tables in the live report appear first. The 3D model appears after about 30 seconds and finishes loading after about 1 minute.
 
 ---
+
+## Report version, file size, and refresh time
+
+The live report is IFC-IDS Check v2.1.0, built on SharedIFC v2.0.0 with IFC Viewer 3.5.2.39. It uses sample models from sixty5.
+
+3D load time in the live report: the model appears after about 30 seconds and finishes loading after about 1 minute. These times are for a first visit in a browser with an empty cache.
+
+| Input files (exact size) | Power BI Desktop | Pro workspace, manual | Pro workspace, scheduled | Fabric workspace, manual | Fabric workspace, scheduled |
+|---|---|---|---|---|---|
+| 1 IFC file, 176,167,699 bytes, and 1 `.ids` file, 8,940 bytes | 15 min | 26 min | 44-92 min | 11.4 min | n/a |
+
+Scheduled refresh is supported in the Power BI service. The live report refreshes every day at 05:00 UTC.
+
+Power BI Desktop is a full refresh in Power BI Desktop on a laptop with an Intel Core i7 processor (20 cores) and 64 GB of RAM. Pro workspace is the demo workspace in the Power BI service on a Pro license, which uses shared capacity. Fabric workspace is the same workspace moved to a Fabric capacity, which gives it dedicated resources. Manual is one report refreshed on its own. Scheduled is the daily 05:00 UTC run, where all eight demo reports refresh at the same time and share resources, so each report takes longer.
 
 ## What this dashboard does
 

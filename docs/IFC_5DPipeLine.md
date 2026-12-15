@@ -15,7 +15,21 @@ This article explains what the pipeline does at each stage and how to read its r
 <iframe title="ifcviewer_5D_pipeline" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiMzlhMDc3OTEtZTkwZC00Nzk0LTk2MWItNmMyOGQ3MTcyYjkwIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
 
 > [!NOTE]
-> The 3D model in the live report takes about 1 minute to load the first time. The charts and tables appear first.
+> The charts and tables in the live report appear first. The 3D model appears after about 35 seconds and finishes loading after about 1 minute.
+
+## Report version, file size, and refresh time
+
+<!-- TODO: The Fabric lakehouse source is being fixed. The scheduled refresh is paused until the fix is done. Update the Power BI Desktop time and the Fabric workspace columns after the fix. -->
+
+3D load time in the live report: the model appears after about 35 seconds and finishes loading after about 1 minute. These times are for a first visit in a browser with an empty cache.
+
+| Input files (exact size) | Power BI Desktop | Pro workspace, manual | Pro workspace, scheduled | Fabric workspace, manual | Fabric workspace, scheduled |
+|---|---|---|---|---|---|
+| Fabric lakehouse source | TBD | 0.7 min | 6.3 min | - | - |
+
+Scheduled refresh is supported in the Power BI service. The live report refreshes every day at 05:00 UTC.
+
+Manual is the report refreshed on its own. Scheduled is the report's own daily 05:00 UTC run in a separate workspace.
 
 ## How the pipeline works
 

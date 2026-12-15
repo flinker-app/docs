@@ -11,7 +11,21 @@ canonical_url: https://docs.flinker.app/docs/IFC_4DPlanning.html
 <iframe title="ifcviewer_4D" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiYTNkZDMzZmYtOTZjMi00YzMzLWEwNDItNjAxY2RlYzg3NTZlIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
 
 > [!NOTE]
-> The 3D model in the live report takes about 20 seconds to load the first time. The charts and tables appear first.
+> The charts and tables in the live report appear first. The 3D model appears after about 20 seconds and finishes loading after about 30 seconds.
+
+## Report version, file size, and refresh time
+
+The live report is 4D v2.1.0, built on SharedIFC v2.0.0 with IFC Viewer 3.5.2.39. It uses sample models from sixty5.
+
+3D load time in the live report: the model appears after about 20 seconds and finishes loading after about 30 seconds. These times are for a first visit in a browser with an empty cache.
+
+| Input files (exact size) | Power BI Desktop | Pro workspace, manual | Pro workspace, scheduled | Fabric workspace, manual | Fabric workspace, scheduled |
+|---|---|---|---|---|---|
+| 1 IFC file, 32,993,251 bytes, and 1 schedule `.xlsx` file, 231,386 bytes | 1.0 min | 0.6 min | 14 min | 0.7 min | 5.6-5.9 min |
+
+Scheduled refresh is supported in the Power BI service. The live report refreshes every day at 05:00 UTC.
+
+Power BI Desktop is a full refresh in Power BI Desktop on a laptop with an Intel Core i7 processor (20 cores) and 64 GB of RAM. Pro workspace is the demo workspace in the Power BI service on a Pro license, which uses shared capacity. Fabric workspace is the same workspace moved to a Fabric capacity, which gives it dedicated resources. Manual is one report refreshed on its own. Scheduled is the daily 05:00 UTC run, where all eight demo reports refresh at the same time and share resources, so each report takes longer.
 
 ## Overview
 The **4D Construction Dashboard** serves as a specialized **Digital Twin**, integrating Building Information Modeling (IFC Data) with Construction Scheduling and Management. By linking the physical model (**ifc**) directly to the project schedule, it provides stakeholders with a "time-machine" view of the project's progress.
