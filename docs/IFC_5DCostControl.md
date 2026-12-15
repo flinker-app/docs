@@ -10,7 +10,10 @@ canonical_url: https://docs.flinker.app/docs/IFC_5DCostControl.html
 
 This model-driven 5D (cost and time) dashboard turns your IFC model and one Excel control workbook into a live cost and earned value report in Power BI. It shows the 3D model, the budget, the actual cost, and the forecast in one place.
 
-<iframe title="ifcviewer_5D" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiMTUxMWUwZmMtZjJiOS00MjQ3LTk2MjItZGZhMjBiOGUyMWRjIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+<iframe title="ifcviewer_5D" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiZDcyNjlmNGEtOTUwOC00NGMwLWIwNGMtNWVjYjc4M2YxYTc5IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9&pageName=c41417bba347280950a3" frameborder="0" allowFullScreen="true"></iframe>
+
+> [!NOTE]
+> The 3D model in the live report takes about 20 seconds to load the first time. The charts and tables appear first.
 
 > [!TIP]
 > The dashboard calculates planned cost from the model. You set up the mapping and the rates once. Then you enter the actual cost as work progresses.

@@ -8,7 +8,10 @@ canonical_url: https://docs.flinker.app/docs/IFC_IDS_Compliance.html
 
 # IFC-IDS compliance dashboard
 
-<iframe title="IFC-IDS_Attribute-Property-material_Check" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiODdjODEyNTktNzZiMC00YzFlLTkzYzYtNTAxZDU0Njk4MTQ2IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+<iframe title="IFC-IDS_Attribute-Property-material_Check" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiMzU4ODQ1NjYtZDM1OS00NDBiLWE4YWUtNzY2NDliMGQ1OTI3IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+> [!NOTE]
+> The 3D model in the live report takes about 45 seconds to load the first time. The charts and tables appear first.
 
 ---
 

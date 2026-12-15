@@ -8,7 +8,10 @@ canonical_url: https://docs.flinker.app/docs/IFC_VersionCompare.html
 
 # IFC version comparison dashboard
 
-<iframe title="ifcviewer_version_compare" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiMzg5MGE3YzktZTQxZC00YWRmLWI2M2UtNDI0ZDc2Mzc2MmM1IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+<iframe title="ifcviewer_version_compare" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiYTc3YTc1YWMtMzYzNC00MzljLTk1ZDUtMGE2NmJiNDljYmMyIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+> [!NOTE]
+> The 3D model in the live report takes about 1.5 minutes to load the first time. The charts and tables appear first.
 
 ## Overview
 
