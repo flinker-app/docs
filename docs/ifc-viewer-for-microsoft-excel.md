@@ -16,6 +16,10 @@ Use the IFC Viewer add-in to view BIM models in Excel. Load and inspect IFC data
 
 For IT security, compliance, and procurement reviews, see the [Excel add-in security FAQ](xref:ifc-viewer-excel-security-faq).
 
+## Check and export IFC quantities with IDS
+
+Use **IDS** in the viewer task pane to [create a specification](ifc-ids-authoring.md) or import one from your project. You can export the complete list or isolate one failed requirement. See [Export an IDS check to Excel](ifc-excel.md#export-an-ids-check).
+
 ## Why choose the IFC Viewer add-in for Excel?
 
 | Feature | IFC Viewer Add-in for Excel | Standard IFC Viewer |

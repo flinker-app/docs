@@ -53,10 +53,10 @@ Use the viewer to:
 
 - Open IFC models in the browser or desktop app.
 - Review large project models and federated discipline models.
-- Inspect geometry, model hierarchy, object properties, and GlobalIds.
-- Filter model elements by class, storey, property set, or attribute value.
+- [Select one or more elements](ifc-selection.md) and [inspect their properties](ifc-properties.md).
+- [Filter model elements](ifc-filters.md) by class, storey, property set, or attribute value.
 - Coordinate model issues with BCF viewpoints and view states.
-- Review information delivery requirements with IDS workflows.
+- [Create and run IDS checks](ifc-ids.md) to find missing or incorrect information.
 - Place supported IFC models on maps by using available coordinate data.
 
 > [!NOTE]

@@ -95,6 +95,7 @@ You can use BCF workflows across Microsoft 365 and custom app scenarios.
 
 ## Related articles
 
+- [Create BCF issues from IDS results](ifc-ids-results.md#create-bcf-issues-from-the-results)
 - [BCF viewpoints and view states](bcf-viewpoints.md)
 - [Load and save BCF files in Microsoft Teams](update-bcf-files-in-microsoft-teams.md)
 - [Connect BCF issues to Microsoft Lists](save-bcf-to-sharepoint-lists.md)

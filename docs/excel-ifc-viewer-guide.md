@@ -11,6 +11,8 @@ Use this guide to load IFC geometry into Excel, open the model in the IFC Viewer
 
 For a security review before deployment, see the [Excel add-in security FAQ](xref:ifc-viewer-excel-security-faq).
 
+For a quantity schedule or a list of missing properties, you can also [export an IDS check](ifc-excel.md#export-an-ids-check) directly from the viewer task pane. The steps below cover linking worksheet selections to the 3D model.
+
 ## Load IFC geometry in Excel
 
 For most projects, the recommended setup is to use the existing **Power Query from the Power BI sample report**. This creates a workbook structure that the add-in can read consistently and makes the overall workflow easier to maintain.
