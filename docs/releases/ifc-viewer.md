@@ -1,4 +1,10 @@
- ### v4.2.0 - 2026-12-16
+ ### v4.2.1 - 2026-12-16
+
+- Use IFC names in Excel exports and simplify reusable IDS column presets
+- Make BCF topic creation optional for IDS checks and show the visible column count
+
+
+### v4.2.0 - 2026-12-16
 
 - Add IDS authoring, reusable IFC filters and Excel column sets, pass/fail results by requirement, and selection by area or property
 
