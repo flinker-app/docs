@@ -1,4 +1,9 @@
- ### v4.1.1 - 2026-12-12
+ ### v4.2.0 - 2026-12-16
+
+- Add IDS authoring, reusable IFC filters and Excel column sets, pass/fail results by requirement, and selection by area or property
+
+
+### v4.1.1 - 2026-12-12
 
 - Add a GLB viewer landing page and refresh the DWG viewer page
 - Reduce flicker in the IFC viewer
