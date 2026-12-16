@@ -3584,6 +3584,10 @@
     "href": "types/MicrosoftAuthOptions.md"
   },
   {
+    "name": "SkippedIDSModel",
+    "href": "types/SkippedIDSModel.md"
+  },
+  {
     "name": "ViewerCopilotOptions",
     "href": "types/ViewerCopilotOptions.md"
   },

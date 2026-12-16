@@ -16,6 +16,7 @@
 ## Type Aliases
 
 - [MicrosoftAuthOptions](types/MicrosoftAuthOptions.md)
+- [SkippedIDSModel](types/SkippedIDSModel.md)
 - [ViewerCopilotOptions](types/ViewerCopilotOptions.md)
 - [ViewerOptions](types/ViewerOptions.md)
 - [ViewerSaveHandler](types/ViewerSaveHandler.md)

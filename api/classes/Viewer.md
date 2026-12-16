@@ -763,6 +763,46 @@ Returns a function that removes the listener. Subscriptions survive `clear()`.
 
 ***
 
+<a id="selectspecification"></a>
+
+### selectSpecification()
+
+```ts
+selectSpecification(name: string): Promise<{
+  failed: number;
+  passed: number;
+  skippedModels?: SkippedIDSModel[];
+}>;
+```
+
+Apply a loaded IDS specification, like ticking it in the IDS panel: the specification is checked
+and the elements it applies to are shown in its passed and failed colors. Other applied
+specifications stay applied. Topics are created only when the user has enabled Create BCF topics.
+
+#### Parameters
+
+##### name
+
+`string`
+
+Name displayed in the IDS panel. Duplicate names receive a numeric suffix starting at 2.
+
+#### Returns
+
+`Promise`\<\{
+  `failed`: `number`;
+  `passed`: `number`;
+  `skippedModels?`: [`SkippedIDSModel`](../types/SkippedIDSModel.md)[];
+\}\>
+
+Pass and failure counts, and skippedModels when a model's schema was incompatible.
+
+#### Throws
+
+If the specification is not loaded or cannot be checked.
+
+***
+
 <a id="selecttopic"></a>
 
 ### selectTopic()
