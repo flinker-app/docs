@@ -1,7 +1,7 @@
 ### YamlMime:Dashboard
 ---
 title: Power BI report templates
-description: Explore ready-to-use report templates for the IFC Viewer Visual for Power BI, including model review, space analytics, schedule tracking, issue management, and IDS compliance scenarios.
+description: Explore Power BI templates for IFC model review, space analytics, scheduling, cost control, issue tracking, IDS compliance, and embodied carbon analysis.
 documentType: dashboard
 _disableAffix: true
 _disableBreadcrumb: true
@@ -40,3 +40,7 @@ items:
     thumbnail: /_media/IFC_5DCostControl.png
     description: Price the IFC model from its quantities and track budget, actual cost, earned value, CPI, SPI, and forecast by activity with a color-coded 3D model.
     href: IFC_5DCostControl.html
+  - name: LCA Explorer for embodied carbon
+    thumbnail: /_media/ifc-lca-hotspots.png
+    description: Find the elements that contribute most to embodied carbon in 3D. Compare materials and storeys, then check which estimates rely on assumptions.
+    href: IFC_LCAExplorer.html
