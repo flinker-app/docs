@@ -9,4 +9,11 @@ canonical_url: https://docs.flinker.app/docs/use-cases-for-ifc-visual-in-power-b
 
 Use report templates to connect IFC model data with Power BI dashboards. Templates can support model review, cost reporting, schedule analysis, issue tracking, and facility management scenarios.
 
-For an embodied carbon review, use [LCA Explorer](xref:ifc-lca-explorer) to find high-impact elements in 3D and check which materials contribute most to their emissions.
+## Review embodied carbon in an IFC model
+
+Both LCA Explorer templates use the same architectural and structural IFC models. Choose a Power BI dashboard based on the reference data your building life cycle assessment (LCA) requires.
+
+| Report | When to use it |
+| --- | --- |
+| [LCA Explorer with KBOB](xref:ifc-lca-explorer) | Use Swiss construction data to review embodied carbon, primary energy, and environmental impact points. |
+| [LCA Explorer with ÖKOBAUDAT](xref:ifc-lca-explorer-oekobaudat) | Use Germany’s building LCA database to review production and end-of-life emissions and see module D separately. |

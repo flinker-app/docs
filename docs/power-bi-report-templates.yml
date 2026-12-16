@@ -1,7 +1,7 @@
 ### YamlMime:Dashboard
 ---
 title: Power BI report templates
-description: Explore Power BI templates for IFC model review, space analytics, scheduling, cost control, issue tracking, IDS compliance, and embodied carbon analysis.
+description: Explore Power BI templates for IFC model review, space analytics, scheduling, cost control, issue tracking, and IDS compliance. For embodied carbon, choose KBOB for Switzerland or ÖKOBAUDAT for Germany.
 documentType: dashboard
 _disableAffix: true
 _disableBreadcrumb: true
@@ -40,7 +40,11 @@ items:
     thumbnail: /_media/IFC_5DCostControl.png
     description: Price the IFC model from its quantities and track budget, actual cost, earned value, CPI, SPI, and forecast by activity with a color-coded 3D model.
     href: IFC_5DCostControl.html
-  - name: LCA Explorer for embodied carbon
+  - name: LCA Explorer with KBOB (Switzerland)
     thumbnail: /_media/ifc-lca-hotspots.png
-    description: Find the elements that contribute most to embodied carbon in 3D. Compare materials and storeys, then check which estimates rely on assumptions.
+    description: Find embodied carbon hotspots in an IFC model and review Swiss KBOB emissions and environmental impact points in Power BI.
     href: IFC_LCAExplorer.html
+  - name: LCA Explorer with ÖKOBAUDAT (Germany)
+    thumbnail: /_media/ifc-lca-oekobaudat-hotspots.png
+    description: Explore Germany’s ÖKOBAUDAT data in a 3D BIM dashboard. Compare production and end-of-life emissions for IFC elements.
+    href: IFC_LCAExplorer_OEKOBAUDAT.html

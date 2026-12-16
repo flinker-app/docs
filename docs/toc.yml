@@ -145,8 +145,10 @@
       href: IFC_VersionCompare.md
     - name: 5D cost control dashboard
       href: IFC_5DCostControl.md
-    - name: LCA Explorer for embodied carbon
+    - name: LCA Explorer with KBOB (Switzerland)
       href: IFC_LCAExplorer.md
+    - name: LCA Explorer with ÖKOBAUDAT (Germany)
+      href: IFC_LCAExplorer_OEKOBAUDAT.md
 - name: Power BI semantic models
   href: IFC_SharedSemanticModel.md
   items:

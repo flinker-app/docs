@@ -84,6 +84,8 @@ Connect schedules, cost data, asset data, sensor feeds, and external databases t
 
 ## Use cases
 
+For an embodied carbon review, explore the same IFC model in two interactive Power BI dashboards. Choose [KBOB for Switzerland](xref:ifc-lca-explorer) or [ÖKOBAUDAT for Germany](xref:ifc-lca-explorer-oekobaudat) to match the reference data your project uses.
+
 - **Building lifecycle management**: Track and analyze construction progress with IFC data.
 - **Facility management**: Use BIM data in maintenance and operations dashboards.
 - **Cost estimation and quantity takeoffs**: Extract and analyze component quantities from IFC models.

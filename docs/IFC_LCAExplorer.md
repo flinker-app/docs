@@ -1,30 +1,34 @@
 ---
 uid: ifc-lca-explorer
-title: LCA Explorer for embodied carbon (Power BI)
-description: Explore embodied carbon in a 3D IFC model with LCA Explorer for Power BI. Find high-impact elements, compare materials, and check where estimates are missing.
-keywords: LCA, life cycle assessment, embodied carbon, IFC, Power BI, global warming potential, CO2e, KBOB
+title: KBOB in Power BI for IFC models (Switzerland)
+description: Explore Swiss KBOB data in a Power BI BIM dashboard. Find embodied carbon hotspots in a 3D IFC model or open the ÖKOBAUDAT sample for Germany.
+keywords: KBOB Ökobilanzdaten, Switzerland, ecobau, Power BI, IFC Viewer, BIM, embodied carbon, LCA, Umweltbelastungspunkte, UBP
 canonical_url: https://docs.flinker.app/docs/IFC_LCAExplorer.html
 ---
 
-# LCA Explorer for embodied carbon
+# KBOB in Power BI for IFC models (Switzerland)
 
-In this sample, just 4.4% of the building elements account for **63.3% of the estimated carbon footprint**. Use LCA Explorer in Power BI to find those elements in 3D and see which materials contribute most.
+Use **LCA Explorer with KBOB** to find embodied carbon hotspots in a 3D building model. This interactive Power BI template links material quantities from an IFC model to Swiss life cycle assessment (LCA) data.
 
-<iframe title="LCA Explorer interactive Power BI report for embodied carbon" style="width: 100%; aspect-ratio: 16 / 9; border: 0;" src="https://app.powerbi.com/view?r=eyJrIjoiMTk4NDEwYjgtMzE1YS00YjNmLWFmMzYtOTRkOTY5NTY5Mjk3IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" allowfullscreen></iframe>
+The [KBOB list of construction data (Ökobilanzdaten im Baubereich)](https://www.kbob.admin.ch/de/oekobilanzdaten-im-baubereich) includes market averages for materials sold in Switzerland. BIM teams can use these values to identify which building elements to review first.
 
-[Open the full report in Power BI](https://app.powerbi.com/view?r=eyJrIjoiMTk4NDEwYjgtMzE1YS00YjNmLWFmMzYtOTRkOTY5NTY5Mjk3IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9)
+<iframe title="KBOB in Power BI for Switzerland, interactive IFC embodied carbon dashboard" style="width: 100%; aspect-ratio: 16 / 9; border: 0;" src="https://app.powerbi.com/view?r=eyJrIjoiMTk4NDEwYjgtMzE1YS00YjNmLWFmMzYtOTRkOTY5NTY5Mjk3IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" allowfullscreen></iframe>
 
-## Find carbon hotspots in 3D
+[Open the KBOB report in Power BI](https://app.powerbi.com/view?r=eyJrIjoiMTk4NDEwYjgtMzE1YS00YjNmLWFmMzYtOTRkOTY5NTY5Mjk3IiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9)
 
-The LCA Explorer template connects material quantities from IFC models to life cycle assessment (LCA) data. On **Hotspots**, the bars and the 3D model use the same colors. Red marks elements with an estimated impact of at least 1,000 kg of carbon dioxide equivalent (CO₂e) each. Gray means no estimate is available.
+For German reference data, open the [ÖKOBAUDAT Power BI report for IFC models](xref:ifc-lca-explorer-oekobaudat).
+
+## Find embodied carbon hotspots in the IFC Viewer
+
+In this sample, 4.4% of the elements account for **63.3% of the estimated carbon footprint**. On **Hotspots**, the chart and the [IFC Viewer for Power BI](ifc-power-bi.md) use the same colors. Red marks elements with an estimated impact of at least 1,000 kg of carbon dioxide equivalent (CO₂e) each. Gray means no estimate is available.
 
 1. On **Hotspots**, open **kg CO₂e per element** and select **5 | 1,000+**.
 2. Compare the two charts. Slabs contribute the most by component, and cast concrete contributes the most by material.
 3. Select a row in the **Highest emitting elements** table to locate that element in the model.
 
-![Screenshot of Hotspots filtered to 677 red elements with a combined impact of 1,936.6 tonnes of CO₂e.](../_media/ifc-lca-filtered.png)
+![Screenshot of the KBOB Power BI report filtered to 677 red IFC elements with a combined impact of 1,936.6 tonnes of CO₂e.](../_media/ifc-lca-filtered.png)
 
-## Read the key indicators
+## Read KBOB emissions and environmental impact points
 
 The filtered view shows 1,936.6 t CO₂e across 677 elements. **Share of GWP** reads 100% because every visible element is in the highest band. Clear the filter to compare that group with the full model.
 
@@ -35,7 +39,7 @@ The filtered view shows 1,936.6 t CO₂e across 677 elements. **Share of GWP** r
 | Share of GWP | 63.3% | Share of estimated emissions from those 677 elements. |
 | With an estimate | 93.4% | Share of elements with at least one material assessed, including partially assessed elements. |
 
-The report also tracks environmental impact points (UBP), primary energy, and biogenic carbon separately.
+The **Impact** card shows environmental impact points (*Umweltbelastungspunkte*, UBP). This Swiss indicator covers several environmental pressures. Use **GWP** for climate impact in tonnes of CO₂e. The dashboard also tracks primary energy and biogenic carbon.
 
 ## Compare the materials in the slabs
 
