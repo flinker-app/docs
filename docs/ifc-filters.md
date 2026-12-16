@@ -1,164 +1,61 @@
 ---
-title: IFC model queries and property sets
-description: Learn how to query, compare, and color-code IFC elements using models, attributes, IFC classes, storeys, and property sets.
-keywords: IFC model queries, IFC Properties, Property Sets, Pset, BIM Search, IFC Viewer, Filtering, Query, Flinker, Color Filters, BIM Analysis
+title: Filter IFC elements with IDS
+description: Filter a model by class, property, material, or storey. Save the conditions as an IDS file and reuse them on the next IFC revision.
+keywords: IFC model queries, property sets, filters, IDS, IFC Viewer
 canonical_url: https://docs.flinker.app/docs/ifc-filters.html
 ---
+# Filter IFC elements with IDS
 
-# IFC model queries and property sets
+Use **Applies to** in the **IDS** panel to show a group of elements. Leave **Requirements** empty if you only want to filter. Add requirements when you also want to [check the data](ifc-ids.md) or choose export columns.
 
-The **IFC model queries and property sets** feature in **Flinker** allows users to create, combine, and toggle multiple filters to quickly locate, isolate, and visually compare IFC elements based on  
-**models, attributes, classes, storeys, and property set values**.
+## Define a filter
 
-Each filter represents a logical query and can be displayed using a **distinct color**, enabling clear visual analysis and comparison directly inside the 3D viewer. The filters panel shows active filters and applies the selected colors to matching elements in the model view.
+In **IDS** > **Add specification**, enter a name for your filter. Select **+** beside **Applies to** to add a condition. Choose a color or select **None** to keep the original model colors. Select **Back** and check the box beside the filter to apply it.
 
-![IFC model queries and property sets panel](/_media/filters.png)
+| Filter by | Condition to use |
+| --- | --- |
+| IFC class | Choose **Entity** and select one or more classes from your model. |
+| Attribute | Choose **Attribute** and select the field and accepted values. |
+| Property or quantity | Choose **Property**, then select the set, field, and values. |
+| Source file | Choose **Property** > **Flinker_Context** > **FileName** and select the file. |
+| Named location | Choose **Property** > **Flinker_Context** and select **Site**, **Building**, or **BuildingStorey**. |
+| Parent relationship | Choose **Part of** and specify the parent class and relationship. |
 
-## What are IFC model queries?
+[Model context fields](ifc-ids-authoring.md#share-a-specification) depend on the viewer. For the other available conditions, see [Choose a condition type](ifc-ids-authoring.md#choose-a-condition-type).
 
-**IFC model queries** provide advanced filtering and visualization tools to query IFC models using:
+## Combine filters
 
-- IFC models
-- IFC classes (e.g. `IfcDoor`, `IfcBeam`)
-- Building storeys
-- Property sets (Psets)
-- Property values (text, boolean, numeric)
+Add conditions to one specification when each element must meet all of them. Check several specifications to show their matching groups together. You can give each group a different color and clear its checkbox to remove it from the view.
 
-Unlike basic search, IFC model queries allow you to **add multiple filters at the same time**, assign **unique colors**, and **toggle them on or off** to create different analytical views of the same model.
+![Screenshot of two active filters showing separate element counts and colors in the same model.](/_media/ids-combined-filters.png)
 
-All filter results are reflected instantly in the 3D view.
+## Filter from a property or the model tree
 
-## Why use IFC model queries?
+Right-click a value in an element's properties or in a table cell. Use the command that matches your task.
 
-**Multi-filter analysis**  
-Apply several filters simultaneously to understand how different element groups relate to each other.
+| Command | Result |
+| --- | --- |
+| **Select all with this value** | Select matching elements and keep the rest of the model visible. |
+| **Isolate all with this value** | Show only matching elements. |
+| **Hide all with this value** | Keep the other elements visible. |
 
-**Visual comparison**  
-Each filter is color-coded, making it easy to compare systems, storeys, or property-based classifications.
+![Screenshot of the property menu for selecting, isolating, or hiding elements with the same IFC class.](/_media/ifc-property-actions.png)
 
-**Toggle and focus**  
-Enable or disable filters individually to focus on specific datasets without losing context.
+These commands compare the same field and value across visible IFC elements. Local record IDs and links to specific records stay within their source file.
 
-**Data-driven insight**  
-Analyze models based on IFC properties and attributes rather than geometry alone.
+When you change visibility in **Files**, the viewer creates a filter that describes the elements still visible. It can use the class, source file, storey, or type when that reproduces the view. For an exact subset, it can list the matching `GlobalId` values instead. A new visibility filter replaces the active checks. You can check your previous specifications again in **IDS**.
 
-## Filter capabilities
+## Refine or clear the view
 
-### Text search
-
-Use the **Text search** field to match:
-
-- **Element GlobalId (GUID)**
-- **IFC attribute values** such as _Name_, _Tag_, or _ObjectType_
-- **Property-set values**
-
-This is useful for quick lookups when the exact property set is unknown, for example searching by element name, tag, or a full identifier like:  
-`Basic Wall:Wall-Ext_102Bwk-75Ins-100LBlk-12P:285459`
-
-### Model filtering
-
-The **Model filter** lets you limit results to specific IFC models when multiple models are loaded.
-
-You can:
-
-- Select **one model** to filter elements only from that model
-- Select **multiple models** to include elements from all selected models
-
-Model filtering is **combined (intersected)** with other active filters:
-
-- **IFC Class**
-- **Storey**
-- **Property Sets (Psets)** and values
-- **Text search**
-
-Only elements that satisfy **all selected criteria** are returned.  
-This ensures precise filtering across federated models without mixing unrelated elements.
-
-### Class filtering
-
-Limit a filter to a specific IFC class, such as:
-
-- `IfcDoor`
-- `IfcWindow`
-- `IfcWall`
-- `IfcSlab`
-- `IfcBeam`
-
-This helps reduce noise and improves performance when working with large models.
-
-### Storey filtering
-
-Restrict filters to a specific building storey to analyze elements floor by floor or validate correct element placement.
-
-### Property set filtering
-
-Filter elements using **Property Sets (Psets)** and their values.
-
-You can filter by:
-
-- **Pset name only**  
-  Example:  
-  `Pset_DoorCommon:IsExternal`  
-  → Matches all elements that contain this property, regardless of its value.
-
-- **Pset name and value**
-  - **Pset Name**: `Pset_DoorCommon:IsExternal`
-  - **Pset Value**: `true`  
-    → Matches only elements where the property value equals `true`.
-
-This enables precise queries based on BIM data rather than geometry alone.
-
-## Visual feedback in the viewer
-
-When filters are applied:
-
-- Each filter highlights matching elements using its **assigned color**
-- Multiple filters can be active and visible at the same time
-- Non-matching elements are faded or visually de-emphasized
-- Filters can be toggled on or off instantly
-
-This allows users to create clear visual sets and compare different data groups directly within the model.
-
-## Practical use cases
-
-- **BIM data validation**  
-  Verify that required properties (e.g. fire rating, external/internal flags) are correctly assigned.
-
-- **Design review**  
-  Visually separate systems such as doors, windows, or structural elements.
-
-- **Model auditing**  
-  Detect missing or inconsistent property values across storeys or classes.
-
-- **Facility management preparation**  
-  Identify assets based on operational properties before handover.
-
-## Export filtered properties
-
-After a filter creates a selection, you can open the selection properties panel to inspect the matching element data or export it to Excel.
-
-Use the properties table to choose which property sets, quantities, relationships, and element fields are included in the export. For the full workflow, see [View and export IFC properties](ifc-properties.md).
-
-## Reset and refine filters
-
-Use the **Reset** button to clear all filters and restore the full model view.  
-You can iteratively refine your analysis by combining, toggling, and adjusting multiple filters.
+- Search the data table or use a column filter to narrow the table and model together. Hiding a filtered column leaves its filter active.
+- Clear a search to release it. The last nonempty result stays available in **IDS** as a list of matching identifiers.
+- Click empty space to clear a [manual selection](ifc-selection.md) while keeping filters.
+- Clear the specification checkboxes or use **Reset filters** to remove active filters. Use the header checkbox in **Files** to show everything again.
 
 ## Reusing filters across projects
 
-Because filter configurations are saved as part of a **BCF** file, they are inherently portable. The filter state  -  hidden elements, selected items, clipping planes  -  is stored inside the file itself, making it part of the open BCF standard.
+Select **Save IDS**. Open the next model, select **Import IDS**, then check the saved specification.
 
-This means a filter configuration created in one project can be loaded in any other Teams channel, SharePoint folder, or BIM tool instantly  -  without any manual recreation.
+Before sharing, select **Edit** and inspect **Applies to**. A class or property condition can include new matching elements on the next revision. A list of `GlobalId` values targets the recorded objects. It won't automatically include new objects. For a reusable search, replace that list with the conditions you want to run again.
 
-**How to reuse a filter configuration:**
-
-1. Set up the desired filters in the IFC Viewer.
-2. Save the current view as a **BCF topic**.
-3. Store the BCF file in a shared **SharePoint** location.
-4. Load the BCF file in any project or Teams channel to restore the full filter configuration immediately.
-
-Because BCF is an open standard, the same file works across projects, buildings, and tools  -  any number of times.
-
-> [!TIP]
-> See [BCF integration](ifc-bcf.md) for a full overview of how BCF files store and transfer view states.
-
+Use a [BCF viewpoint](bcf-viewpoints.md) when you need to share a camera angle and the visibility of particular objects with an issue.

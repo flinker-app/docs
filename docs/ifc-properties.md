@@ -1,69 +1,61 @@
 ---
 title: View and export IFC properties
-description: Learn how to inspect selected IFC element properties, choose visible property columns, and export IFC data from the viewer to Excel.
-keywords: IFC properties, IFC property sets, Excel export, IFC Viewer, property table, selected elements, BIM data
+description: Inspect IFC records and relationships, compare elements, choose table columns, and reuse a column set through IDS.
+keywords: IFC properties, quantity sets, Excel export, IFC Viewer, IDS, property columns
 canonical_url: https://docs.flinker.app/docs/ifc-properties.html
 ---
-
 # View and export IFC properties
 
-Use the selection properties panel to inspect IFC attributes, property sets, quantity sets, and relationship data for selected model elements.
+Select the element count at the bottom of the viewer to open the properties panel. Select the count again to collapse it. Drag the top edge to give the table more space.
 
-You can export the current selection as an Excel file, or open the properties table first to choose which columns are included.
+## Choose the rows
 
-## Open the properties panel
+| Current view | What the panel shows |
+| --- | --- |
+| One element selected | Properties grouped by field and value for that element |
+| Several elements selected | One row per selected element |
+| Active filter or IDS result with no manual selection | Matching elements, including products without visible geometry |
+| No selection or filters | All loaded IFC products |
 
-1. Select one or more elements in the IFC model.
-2. Open the selection panel from the selection button.
-3. Choose one of the available actions.
+A [manual selection](ifc-selection.md) takes priority over an active filter. Click empty space to return to the filtered rows. If the panel stays collapsed after you run a check, select the count to reopen it.
 
-The panel shows these actions before the full property table is loaded:
+## Inspect one element
 
-- Download Excel
-- Save to Excel, when the current app supports saving back to Excel
-- View Properties Table
+1. Select an element in the 3D view and open **1 element selected**.
+2. Expand a group to review attributes, properties, quantities, or relationships. Use **Search properties** to find a field.
+3. Select a parent in the path above the properties to inspect it. Use **Show in model tree** to find the element in **Files**.
+4. Follow a linked value to inspect the related IFC record. A material or type without geometry opens without changing the 3D selection.
 
-Use Download Excel when you need a quick `.xlsx` file. Use View Properties Table when you want to inspect the data first or choose which property columns are exported.
+A label in the panel can come from the long name, tag, or class when an element has no `Name`. The table and export keep the actual `Name` field empty. A value marked **Inherited from type** comes from the associated type.
 
-## View selected element properties
+## Compare elements
 
-When one element is selected, the panel shows the element properties as grouped property cards.
+Click a row to highlight its geometry. Hold Ctrl on Windows or Command on Mac while clicking to select multiple rows. Right-click a cell to [select, isolate, or hide other elements with the same value](ifc-filters.md#filter-from-a-property-or-the-model-tree).
 
-When more than one element is selected, the panel uses a table. Each row is a selected element. Each column is an IFC attribute, property, quantity, relationship, or model metadata field.
+Search and column filters narrow the table and 3D view together. A filter still applies when you hide its column. Clear the filter before exporting if you want to include those rows again.
 
-![Screenshot of the IFC Viewer properties table for selected spaces](/_media/ifc-properties-table.png)
+## Save a column set
 
-## Choose columns before export
+1. Open the table for the group of elements you need.
+2. Select **Columns**. The number beside it shows how many columns are visible.
+3. Expand a group and check the fields to include. Turn on **Full paths** to distinguish properties with the same name in different sets.
+4. Open **IDS** and review the new **Property columns** specification. Use **Edit** to give it a meaningful name.
+5. Select **Save IDS**. In the next session, use **Import IDS** and check the saved specification.
 
-Select Columns to choose which properties are shown in the table and included in the next export.
+![Screenshot of the Columns pane showing IFC attributes, selection boxes, element counts and the Full paths option.](/_media/ids-property-columns.png)
 
-The column picker groups columns by IFC data structure, such as Element, IFC Entity, Property Sets, Quantity Sets, and Relationships. Expand a group to choose individual properties. Use Select all to include or remove all columns.
+The **Elements** count helps you see how many elements have each field. Changing the checked columns activates a separate specification. Your earlier specifications remain available unchanged. Further edits update the active copy. If you clear every box, the viewer keeps the last nonempty list.
 
-![Screenshot of the IFC Viewer column picker for selected property export](/_media/ifc-properties-column-picker.png)
+### Check which elements the column set will include
 
-The number in the Columns button shows how many columns are currently visible. The counts in the picker help you understand how many selected elements contain values for each property.
+- With one active specification, the copy keeps its **Applies to** conditions.
+- With an unfiltered table, the copy uses the IFC classes in the table.
+- With a manual selection, search, or combined filter, the copy can list the matching `GlobalId` values.
 
-## Use short or full column names
-
-Use Full paths to switch between compact column names and full dotted property paths.
-
-Short names are easier to scan in the viewer. Full paths are useful when different property sets contain properties with the same name.
-
-## Search loaded properties
-
-After the table is loaded, use Search properties to filter the visible table content. Search is available only after properties are loaded.
+If new objects must appear on the next revision, [review the filter before sharing](ifc-filters.md#reusing-filters-across-projects).
 
 ## Export to Excel
 
-Use Download Excel to create a local `.xlsx` file from the current selection.
+Select **Download Excel** to create an `.xlsx` file. In supported integrations, select **Save to Excel** to send the data to Excel. Check the row and column counts before exporting.
 
-If the properties table is open, the export uses the visible columns from the table. Hidden columns are not included. If the table is not open, the viewer exports the selected element properties with the default export behavior.
-
-Use Save to Excel in supported Microsoft 365 app surfaces, such as the IFC Viewer Add-in for Excel or the IFC Viewer for Microsoft Teams. For host-specific behavior, see [IFC data integration for Microsoft Excel](ifc-excel.md).
-
-## Work with large selections
-
-For large selections, the viewer may wait before loading the full properties table. This keeps the model review workflow responsive.
-
-You can still use Download Excel directly, or choose View Properties Table when you need to inspect and customize the columns before export.
-
+An active specification with requirements sets the initial columns in requirement order. A filter without requirements preserves your column choices. See [Export IDS results to Excel](ifc-excel.md#export-an-ids-check) for column names, units, and matching revisions.

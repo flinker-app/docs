@@ -1,108 +1,50 @@
 ---
-title: Information Delivery Specification (IDS)
-description: Learn how Information Delivery Specification (IDS) supports structured IFC validation and how Flinker IFC Viewer brings IDS workflows into Microsoft 365.
-keywords: IDS, Information Delivery Specification, buildingSMART, openBIM, IFC validation, IFC Viewer, SharePoint, Microsoft Teams, Power BI
+title: Check IFC models with IDS in IFC Viewer
+description: Use buildingSMART IDS in IFC Viewer to filter your IFC models, check project requirements, and export the results.
+keywords: IDS, Information Delivery Specification, buildingSMART, IFC Viewer, validation, IFC quantities, Excel
 canonical_url: https://docs.flinker.app/docs/ifc-ids.html
 ---
+# Check IFC models with IDS in IFC Viewer
 
-# Information Delivery Specification (IDS)
+An Information Delivery Specification (IDS) describes which elements in your IFC models need to carry which information. In IFC Viewer, you can use the same specification to filter the model, check the data, and choose the columns for an Excel export.
 
-Information Delivery Specification (IDS) is a buildingSMART openBIM standard for defining model information requirements in a machine-readable format.
+## Open the IDS panel
 
-Use IDS when you need to check whether IFC model data contains the required objects, classifications, attributes, properties, and values for a project milestone, exchange requirement, tender, approval, or handover.
+Open your IFC files in **Files** > **Add files**. Select **IDS** (the circled check mark) on the left toolbar.
 
-## What IDS contains
+- Select **Import IDS** to open an existing `.ids` file from your project.
+- Select **Add specification** to define a filter or check using the data in your models.
+- Select **Edit** beside a specification to review or change its conditions.
 
-An IDS file describes the information that must be present in an IFC model. It can define requirements for element types, classifications, attributes, property sets, property names, property values, and other model data rules.
+A file can contain several specifications. Check the box beside a specification to apply it to the loaded models. Expand its row to inspect the individual requirements and results.
 
-IDS does not replace project information requirements. It makes those requirements testable so teams can validate model data consistently before coordination, submission, or handover.
+![Screenshot of the IDS panel showing pass and fail counts alongside the corresponding model elements and property values.](/_media/ids-slab-results.png)
 
-## File example
+## Decide what to filter and what to check
 
-An IDS file is XML. A shortened IDS 1.0 requirement can look like this:
+**Applies to** determines which elements enter the table. **Requirements** determines which information the viewer checks on those elements and which columns it initially displays.
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS">
-  <ids:info>
-    <ids:title>Door fire rating requirement</ids:title>
-  </ids:info>
-  <ids:specifications>
-    <ids:specification name="Doors require FireRating" ifcVersion="IFC4">
-      <ids:applicability>
-        <ids:entity>
-          <ids:name>
-            <ids:simpleValue>IFCDOOR</ids:simpleValue>
-          </ids:name>
-        </ids:entity>
-      </ids:applicability>
-      <ids:requirements>
-        <ids:property dataType="IFCLABEL">
-          <ids:propertySet>
-            <ids:simpleValue>Pset_DoorCommon</ids:simpleValue>
-          </ids:propertySet>
-          <ids:name>
-            <ids:simpleValue>FireRating</ids:simpleValue>
-          </ids:name>
-        </ids:property>
-      </ids:requirements>
-    </ids:specification>
-  </ids:specifications>
-</ids:ids>
-```
+If you need to find missing information, put the field under **Requirements**. Using the field as a filter can exclude elements that lack it. Leave **Requirements** empty when you only need a filtered view.
 
-## Supported versions and references
+## Choose a workflow
 
-Flinker IFC Viewer supports IDS 1.0 validation workflows for IFC model data. Earlier IDS draft files should be updated or validated against IDS 1.0 before they are used in controlled project workflows. For the standard overview, see buildingSMART [Information Delivery Specification](https://www.buildingsmart.org/standards/bsi-standards/information-delivery-specification-ids/).
+| If you want to | Start here |
+| --- | --- |
+| Show a group of elements without testing their data | [Filter IFC elements](ifc-filters.md) |
+| Define your own checks or change a supplied IDS file | [Create and edit specifications](ifc-ids-authoring.md) |
+| Compare results, isolate failures, or assign follow-up work | [Review results and create BCF issues](ifc-ids-results.md) |
+| Save a list of columns for the next model revision | [Choose and reuse property columns](ifc-properties.md#save-a-column-set) |
+| Export all matching elements or just the failures | [Export IDS results to Excel](ifc-excel.md#export-an-ids-check) |
+| Inspect a few elements by hand | [Select elements in the viewer](ifc-selection.md) |
 
-| Version | Support |
-|---|---|
-| IDS 1.0 | Supported for checking IFC model data against machine-readable information requirements. |
-| Earlier IDS drafts | Not recommended for controlled project workflows. Convert or validate them against IDS 1.0 where possible. |
+## Reuse a specification
 
-For implementation details, use the [IDS 1.0 final standard release](https://github.com/buildingSMART/IDS/releases/tag/v1.0.0) and the buildingSMART [IDS GitHub repository](https://github.com/buildingSMART/IDS).
+Select **Save IDS** before closing the viewer. The file stores the rules so you can run them on another model. To keep evidence from the current revision, also download the table or save the BCF issues.
 
-## Validate IFC models with Flinker IFC Viewer
+For the next revision, open the new model, import the saved IDS file and check the specification again. If both revisions are open, the check can include both. Unload the older revision first when you only need the latest results.
 
-Flinker IFC Viewer lets project teams load IDS files and validate IFC model data in the model review workflow.
+## IDS support
 
-Use the viewer to:
+IFC Viewer supports [buildingSMART IDS 1.0](https://github.com/buildingSMART/IDS/releases/tag/v1.0.0). The standard defines how to express applicability and requirements. IFC Viewer maps those requirements to table columns and adds options for colors and model context. See [what travels with an IDS file](ifc-ids-authoring.md#share-a-specification).
 
-- Open an IFC model and an IDS specification together.
-- Review the information requirements in the IDS file.
-- Check model elements against required classifications, attributes, properties, and values.
-- Highlight passing and failing elements in the model viewer.
-- Use validation results to identify missing or invalid model data.
-- Keep IDS files, IFC models, and validation outputs in Microsoft 365 project locations.
-
-![Screenshot of IDS validation results in the IFC Viewer](/_media/ifc-ids.png)
-
-## Information validation at scale
-
-IDS helps owners, contractors, BIM managers, and information managers move from manual model checks to repeatable validation workflows. It supports consistent information delivery across disciplines, project phases, and suppliers.
-
-For governed project workflows, use IDS to:
-
-- Validate project information requirements before model exchange.
-- Reduce manual checking of object properties and classification data.
-- Compare delivery quality across consultants and project phases.
-- Identify missing data before coordination, approval, or handover.
-- Store requirements and validation evidence with project files in Microsoft 365.
-- Connect validation outcomes with reporting and governance workflows.
-
-## Microsoft 365 and app integration
-
-You can use IDS validation across Microsoft 365 and custom app scenarios.
-
-| Environment | Use case |
-|---|---|
-| SharePoint | Store IFC and IDS files with project documentation and review validation results with controlled permissions. |
-| Microsoft Teams | Review validation issues with project teams in channel workflows. |
-| Power BI | Report IDS compliance across models, disciplines, milestones, or projects. |
-| SDK | Embed IDS loading and validation workflows in custom web applications. |
-
-## Related articles
-
-- [Industry Foundation Classes (IFC)](ifc-viewer.md)
-- [IFC model queries and property sets](ifc-filters.md)
-- [IFC-IDS compliance dashboard](IFC_IDS_Compliance.md)
+For reporting across models, see the [IFC-IDS compliance dashboard](IFC_IDS_Compliance.md).

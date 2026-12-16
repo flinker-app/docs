@@ -48,7 +48,9 @@
   items:
     - name: IFC 4.3 infrastructure and alignments
       href: ifc-infra.md
-    - name: IFC model queries and property sets
+    - name: Select one or more IFC elements
+      href: ifc-selection.md
+    - name: Filter IFC elements with IDS
       href: ifc-filters.md
     - name: View and export IFC properties
       href: ifc-properties.md
@@ -69,8 +71,13 @@
       href: bcf-navisworks.md
     - name: BCF 2D issues
       href: bcf-2d.md
-- name: IDS validation
+- name: IDS checks and specifications
   href: ifc-ids.md
+  items:
+    - name: Create and edit IDS specifications
+      href: ifc-ids-authoring.md
+    - name: Review results and create BCF issues
+      href: ifc-ids-results.md
 
 - name: Model review
 - name: IFC models in SharePoint
@@ -156,7 +163,7 @@
   items:
     - name: Excel add-in security FAQ
       href: ifc-viewer-excel-security-faq.md
-    - name: IFC data integration for Microsoft Excel
+    - name: Export IFC data to Excel
       href: ifc-excel.md
     - name: Export manual measurements to Excel
       href: ifc-measurements-excel.md

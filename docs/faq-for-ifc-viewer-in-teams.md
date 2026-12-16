@@ -267,9 +267,7 @@ Yes. The IFC Viewer for Microsoft Teams parses and processes IFC files entirely 
 
 No. The IFC Viewer does not ship with pre-defined filter presets. Filters are created by the user based on the properties available in the loaded IFC model.
 
-The recommended approach is to create your own standard filters once and save them as a **BCF file**. Because filter state is stored inside the BCF file as part of the open BCF standard, you can load that file in any Teams channel or project to restore the full filter configuration instantly  -  without manual recreation. Store the BCF file in a shared SharePoint location to make it available across all projects that use the same filter setup.
-
-- See [IFC Filters – Reusing filters across projects](ifc-filters.md#reusing-filters-across-projects) for step-by-step instructions.
+Use **Save IDS** to [reuse filter conditions across projects](ifc-filters.md#reusing-filters-across-projects). Store the IDS file in a shared location. A [BCF viewpoint](bcf-viewpoints.md) records the view and visibility of specific objects for a review issue.
 
 ## Admin approval
 
