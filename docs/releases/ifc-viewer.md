@@ -1,4 +1,9 @@
- ### v4.2.1 - 2026-12-16
+ ### v4.2.2 - 2026-12-17
+
+- Keep long viewer messages compact and expandable
+
+
+### v4.2.1 - 2026-12-16
 
 - Use IFC names in Excel exports and simplify reusable IDS column presets
 - Make BCF topic creation optional for IDS checks and show the visible column count
