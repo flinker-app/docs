@@ -10,7 +10,7 @@ canonical_url: https://docs.flinker.app/docs/IFC_5DPipeLine.html
 
 The automated 5D pipeline runs in Microsoft Fabric. It takes three things your project already produces, the IFC models, the bill of quantities (BoQ), and the programme, and turns them into one live picture of cost and progress. You save the files in SharePoint. Fabric checks them against each other, publishes the results to Power BI, and tells you exactly what to fix.
 
-This article explains what the pipeline does at each stage and how to read its results.
+This article explains what the pipeline does and how to read its results.
 
 <iframe title="ifcviewer_5D_pipeline" style="width: 100%; aspect-ratio: 16 / 9;" src="https://app.powerbi.com/view?r=eyJrIjoiMzlhMDc3OTEtZTkwZC00Nzk0LTk2MWItNmMyOGQ3MTcyYjkwIiwidCI6IjQ0YjY0MGYzLTQ5YjAtNDMwNC05Yzk4LWM2MWQwYmMwZGMwMiJ9" frameborder="0" allowFullScreen="true"></iframe>
 
@@ -61,63 +61,42 @@ To update the report, save a new or changed file in its folder. You don't need t
 
 The pipeline starts by itself. A watcher checks the SharePoint folders every 15 minutes. If a model, the BoQ, or the programme is new or changed, it starts a full run. If nothing has changed, it does nothing.
 
-A full run takes about 20 minutes. Every step is logged, so you can always see what ran and when. Within an hour of saving a file, the cost, the schedule, and the models are checked against each other and the dashboard is up to date.
+For a typical project, a full run takes about 20 minutes. Every run is logged, so you can always see what ran and when. On a typical project, the cost, the schedule, and the models are checked against each other and the dashboard is up to date within an hour of saving a file.
 
-## How each step reports its result
+## How the pipeline reports a result
 
-Every step in the pipeline follows the same pattern. It writes its own table, a QA report, and a verdict.
+Every check gives a QA report and a verdict.
 
 | Verdict | What happens |
 |---|---|
-| OK | The next step starts. |
+| OK | The run carries on. |
 | Warning | An email lists what to fix, and the run carries on. |
 | Error finding | A data problem, such as elements with no classification, is recorded and emailed, and the run carries on. You get the full list of problems in one go. |
-| Hard stop | A fault that would make every number after it wrong, such as a model in the wrong units. A failure email is sent, and the steps after it don't run, so bad numbers never reach the dashboard. |
+| Hard stop | A fault that would make every number after it wrong, such as a model in the wrong units. A failure email is sent and the run stops, so bad numbers never reach the dashboard. |
 
-## Pipeline steps
+## What the pipeline checks
 
-The steps run in a fixed order. Each one builds on the result of the step before it.
+On every run, the pipeline checks the models, the cost plan, and the programme against each other:
 
-### Read the cost plan and the programme
+- Every model is in the right units and every element sits on a storey.
+- Every element has a cost decision: it's priced with a classification code, or excluded on purpose.
+- Every classification code is a valid Uniclass code, has a rate in the BoQ, and is priced only once.
+- Every priced element has a quantity in the unit of its BoQ line, and nothing is counted twice.
+- The BoQ quantity and the model quantity agree within tolerance for each cost code.
+- Every activity in the programme carries a cost code, and its dates and progress make sense.
+- Every priced element is linked to an activity that delivers it.
+- Planned value, earned value, and actual cost add up, from the activity to the whole project.
+- The numbers tie from one run to the next, and the report shows what changed since the last run.
 
-| Step | What it does |
-|---|---|
-| Read the cost plan | Reads the BoQ and keeps one rate for each classification code. It keeps the BoQ quantities apart, so you always know whether a quantity came from people or from the model. Withdrawn Uniclass codes are translated to the current code, and the BoQ's own rekey sheet always wins. It checks that every code is a real Uniclass code, has a rate, and is priced only once. If the file can't be read, the run stops. |
-| Read the programme | Reads the activities, dates, percent complete, and actual cost from the Primavera P6 export. It picks the latest programme by the data date inside the file, and skips test and draft files. It checks that activities carry a cost code and that dates and progress make sense. |
-
-### Measure and price the models
-
-| Step | What it does |
-|---|---|
-| Take off from the IFC models | Lists every element in every model with its class, type, storey, declared quantities, and classification code. If a file carries two classification systems, it reads the Uniclass one. It checks the units of every file first, and a model in the wrong units stops the run. It also prepares the models for the 3D viewer in Power BI. |
-| Give every element a cost decision | Makes sure every element is either priced with a code or excluded on purpose, such as openings and spaces. Where the model gives no code, it fills the gap from the class map by family and type. It never overwrites a code that the model declares, and it never edits the IFC file. |
-| Measure every priced element | Measures each element in the unit of its BoQ line: a count for items, a length for metres, an area for square metres, a volume for cubic metres, and volume times density for tonnes. If the model doesn't declare a quantity, it falls back to the axis length and then the property sets, and converts imperial units where needed. It makes sure nothing is measured twice, such as pipe fittings. |
-| Compare the BoQ with the model | Puts the BoQ quantity and the model quantity side by side for every cost code. Each code is banded as within tolerance, model higher, model lower, or no BoQ quantity. This step only reports, because a preliminary BoQ is meant to differ. |
-
-### Link to the programme and calculate earned value
-
-| Step | What it does |
-|---|---|
-| Link elements to the programme | Links each element to one activity, first by storey, matched to the programme's level and block, and then by classification code. It never guesses an activity on another level. Elements with no storey, or with a code that no activity schedules, are reported. |
-| Assign quantity and cost to activities | Gives each activity its model quantity and money. |
-| Calculate earned value | Calculates planned value, earned value, and actual cost. From them it calculates the Cost Performance Index (CPI), the Schedule Performance Index (SPI), and the forecast, for every activity, block, discipline, and the whole project. |
-
-### Check and publish
-
-| Step | What it does |
-|---|---|
-| Record what changed | Records what changed since the last run. |
-| Run self-checks | Checks that the numbers tie from one step to the next, that every step ran on this run, that no code is priced twice, and that no priced element is missing a rate. |
-| Build the action list | Gathers every element that isn't fully priced and scheduled into one list, with the issue, the reason, who fixes it, and what it's worth. |
-| Publish | Publishes the 5D report, adds a line to the KPI history, and copies all QA reports to SharePoint. |
+Everything that doesn't pass ends up in a QA report and on the action list, with the reason and who fixes it.
 
 ## Read a QA report
 
-Each step saves its QA report in SharePoint, in one folder for each step. For every run there's an HTML report and a CSV file of the gaps that you can open in Excel.
+Each check saves its QA report in SharePoint. For every run there's an HTML report and a CSV file of the gaps that you can open in Excel.
 
 The first line of the report gives the verdict in plain words. Below it are the numbers for the run, such as how many elements came classified from the file, how many the class map priced, and how many were excluded on purpose.
 
-![Screenshot of a QA report for the classification step, with a one-line verdict at the top followed by the run numbers.](../_media/5d-pipeline-qa-report.png)
+![Screenshot of a QA report for the classification check, with a one-line verdict at the top followed by the run numbers.](../_media/5d-pipeline-qa-report.png)
 
 Further down, the report lists every element type that still needs a decision, with one element ID that you can open in the model, and every check with its severity.
 
