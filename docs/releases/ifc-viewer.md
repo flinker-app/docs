@@ -1,4 +1,9 @@
- ### v4.2.2 - 2026-12-17
+ ### v4.2.3 - 2026-12-18
+
+- Dictate Copilot messages and upgrade Astra to GPT-6.3
+
+
+### v4.2.2 - 2026-12-17
 
 - Keep long viewer messages compact and expandable
 
